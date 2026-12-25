@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transaksi - Donutify</title>
+
+    <link rel="stylesheet" href="kasir.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../admin/shared.js"></script>
+    <script src="shared-kasir.js"></script>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+kasirShell(
+    'transaksi',
+    'Transaksi Penjualan',
+    'Pilih produk untuk dimasukkan ke keranjang.'
+);
+
+let cart = [];
+
+/* =========================
+   TAMPILKAN PRODUK
+========================= */
+
+function drawProducts() {
+    const search = document.getElementById('search');
+    const category = document.getElementById('category');
+
+    const q = (search?.value || '').toLowerCase();
+    const cat = category?.value || '';
+
+    const products = getProducts().filter(p =>
+        p.active &&
+        Number(p.stock) > 0 &&
+        (
+            String(p.name).toLowerCase().includes(q) ||
+            String(p.id).toLowerCase().includes(q)
+        ) &&
+        (!cat || p.category === cat)
+    );
+
+    document.getElementById('products').innerHTML =
+        products.map(p => `
+            <article class="product-card">
+                <img src="${productImg(p.image)}" alt="${esc(p.name)}">
+
+                <span class="pill">${esc(p.category)}</span>
+
+                <h3>${esc(p.name)}</h3>
+                <p>Stok: ${p.stock}</p>
+
+                <strong>${rupiah(p.price)}</strong>
+
+                <button onclick="addCart('${p.id}')">
+                    + Tambah
+                </button>
+            </article>
+        `).join('') ||
+        '<div class="empty">Produk tidak ditemukan.</div>';
+
+    if (window.lucide) lucide.createIcons();
+}
+
+/* =========================
+   KERANJANG
+========================= */
+
+function addCart(id) {
+    const product = getProducts().find(p => p.id === id);
+
+    if (!product || product.stock <= 0) {
+        alert('Produk tidak tersedia.');
+        return;
+    }
+
+    const item = cart.find(x => x.id === id);
+
+    if (item) {
+        if (item.qty >= product.stock) {
+            alert('Jumlah melebihi stok.');
+            return;
+        }
+
+        item.qty++;
+    } else {
+        cart.push({
+            ...product,
+            qty: 1
+        });
+    }
+
+    drawCart();
+}
+
+function changeQty(id, difference) {
+    const item = cart.find(x => x.id === id);
+    const product = getProducts().find(x => x.id === id);
+
+    if (!item || !product) return;
+
+    const nextQty = item.qty + difference;
+
+    if (nextQty > product.stock) {
+        alert('Jumlah melebihi stok.');
+        return;
+    }
+
+    if (nextQty <= 0) {
+        cart = cart.filter(x => x.id !== id);
+    } else {
+        item.qty = nextQty;
+    }
+
+    drawCart();
+}
+
+function total() {
+    return cart.reduce(
+        (sum, item) => sum + item.price * item.qty,
+        0
+    );
+}
+
+function drawCart() {
+    const count = cart.reduce(
+        (sum, item) => sum + item.qty,
+        0
+    );
+
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartCount2').textContent = count;
+
+    document.getElementById('cartItems').innerHTML =
+        cart.map(item => `
+            <div class="cart-item">
+                <img src="${productImg(item.image)}">
+
+                <div>
+                    <b>${esc(item.name)}</b>
+                    <small>${rupiah(item.price)} / pcs</small>
+
+                    <div class="qty">
+                        <button onclick="changeQty('${item.id}',-1)">−</button>
+                        <span>${item.qty}</span>
+                        <button onclick="changeQty('${item.id}',1)">+</button>
+                    </div>
+                </div>
+
+                <b>${rupiah(item.price * item.qty)}</b>
+            </div>
+        `).join('') || `
+            <div class="empty-cart">
+                <i data-lucide="shopping-cart"></i>
+                <p>Keranjang masih kosong</p>
+                <small>Pilih produk untuk memulai transaksi.</small>
+            </div>
+        `;
+
+    document.getElementById('total').textContent = rupiah(total());
+
+    document.getElementById('checkout').disabled =
+        cart.length === 0;
+
+    if (window.lucide) lucide.createIcons();
+}
+
+/* =========================
+   PEMBAYARAN
+========================= */
+
+function openPay() {
+    if (!cart.length) return;
+
+    document.getElementById('paymentModal').classList.add('show');
+    document.getElementById('payTotal').textContent = rupiah(total());
+    document.getElementById('qrisTotal').textContent = rupiah(total());
+    document.getElementById('transferTotal').textContent = rupiah(total());
+
+    document.getElementById('cashReceived').value = '';
+    document.getElementById('change').textContent = 'Rp 0';
+
+    const cashRadio = document.querySelector('input[name="method"][value="Tunai"]');
+    cashRadio.checked = true;
+    selectPaymentMethod('Tunai');
+}
+
+function closePay() {
+    document.getElementById('paymentModal').classList.remove('show');
+}
+
+function selectPaymentMethod(method) {
+    document.getElementById('cashSection').style.display =
+        method === 'Tunai' ? 'block' : 'none';
+
+    document.getElementById('qrisSection').style.display =
+        method === 'QRIS' ? 'block' : 'none';
+
+    document.getElementById('transferSection').style.display =
+        method === 'Transfer' ? 'block' : 'none';
+}
+
+function setCash(amount) {
+    document.getElementById('cashReceived').value = amount;
+    calcChange();
+}
+
+function calcChange() {
+    const received = Number(
+        document.getElementById('cashReceived').value || 0
+    );
+
+    document.getElementById('change').textContent =
+        rupiah(Math.max(0, received - total()));
+}
+
+function completePayment() {
+    const selectedMethod = document.querySelector(
+        'input[name="method"]:checked'
+    );
+
+    if (!selectedMethod) {
+        alert('Pilih metode pembayaran.');
+        return;
+    }
+
+    const method = selectedMethod.value;
+
+    const received = Number(
+        document.getElementById('cashReceived').value || 0
+    );
+
+    if (method === 'Tunai' && received < total()) {
+        alert('Uang diterima belum mencukupi.');
+        return;
+    }
+
+    const products = getProducts();
+
+    // Periksa stok sebelum transaksi disimpan
+    for (const item of cart) {
+        const product = products.find(p => p.id === item.id);
+
+        if (!product || product.stock < item.qty) {
+            alert('Stok ' + item.name + ' tidak mencukupi.');
+            return;
+        }
+    }
+
+    // Kurangi stok
+    for (const item of cart) {
+        const product = products.find(p => p.id === item.id);
+        product.stock -= item.qty;
+    }
+
+    setProducts(products);
+
+    const invoice = 'DNF-' + Date.now();
+
+    let user = {};
+
+    try {
+        user = JSON.parse(
+            localStorage.getItem('donutify_session') || '{}'
+        );
+    } catch (e) {
+        user = {};
+    }
+
+    const transaction = {
+        invoice: invoice,
+        date: new Date().toISOString(),
+        cashier: user.name || 'Kasir',
+        total: total(),
+        method: method,
+        status: 'Berhasil',
+
+        received: method === 'Tunai'
+            ? received
+            : total(),
+
+        change: method === 'Tunai'
+            ? received - total()
+            : 0,
+
+        items: cart.map(item => ({
+            id: item.id,
+            name: item.name,
+            qty: item.qty,
+            price: item.price,
+            image: item.image
+        }))
+    };
+
+    // Simpan transaksi
+    const transactions = getTransactions();
+
+    transactions.push(transaction);
+
+    writeStore(STORAGE.transactions, transactions);
+
+    localStorage.setItem(
+        'donutify_last_receipt',
+        JSON.stringify(transaction)
+    );
+
+    // Kosongkan keranjang
+    cart = [];
+
+    closePay();
+    drawCart();
+    drawProducts();
+
+    document.getElementById('successModal').classList.add('show');
+
+    document.getElementById('invoiceNo').textContent =
+        invoice;
+
+    document.getElementById('successTotal').textContent =
+        rupiah(transaction.total);
+}
+
+/* =========================
+   CETAK NOTA
+========================= */
+
+function printReceipt() {
+    let transaction = {};
+
+    try {
+        transaction = JSON.parse(
+            localStorage.getItem('donutify_last_receipt') || '{}'
+        );
+    } catch (e) {
+        alert('Data nota tidak ditemukan.');
+        return;
+    }
+
+    if (!transaction.invoice) {
+        alert('Data transaksi tidak ditemukan.');
+        return;
+    }
+
+    const w = window.open(
+        '',
+        '_blank',
+        'width=400,height=650'
+    );
+
+    if (!w) {
+        alert('Izinkan pop-up browser untuk mencetak nota.');
+        return;
+    }
+
+    const items = (transaction.items || []).map(item => `
+        <div class="item">
+            <div>${esc(item.name)} x${item.qty}</div>
+            <div class="row">
+                <span>${rupiah(item.price)} x ${item.qty}</span>
+                <b>${rupiah(item.price * item.qty)}</b>
+            </div>
+        </div>
+    `).join('');
+
+    w.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+            <meta charset="UTF-8">
+            <title>Nota Donutify</title>
+
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
+
+                body {
+                    width: 58mm;
+                    margin: 0 auto;
+                    padding: 3mm;
+                    font-family: monospace;
+                    font-size: 12px;
+                    color: #222;
+                }
+
+                h2 {
+                    text-align: center;
+                    margin: 5px 0;
+                }
+
+                p {
+                    line-height: 1.6;
+                }
+
+                .center {
+                    text-align: center;
+                }
+
+                .line {
+                    border-top: 1px dashed #777;
+                    margin: 10px 0;
+                }
+
+                .row {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 5px;
+                    margin: 5px 0;
+                }
+
+                .item {
+                    margin: 8px 0;
+                }
+
+                @media print {
+                    @page {
+                        size: 58mm auto;
+                        margin: 0;
+                    }
+
+                    body {
+                        width: 58mm;
+                        padding: 3mm;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+            <h2>DONUTIFY</h2>
+
+            <div class="center">Nota Pembelian</div>
+
+            <div class="line"></div>
+
+            <p>
+                ${esc(transaction.invoice)}<br>
+                ${new Date(transaction.date).toLocaleString('id-ID')}<br>
+                Kasir: ${esc(transaction.cashier)}
+            </p>
+
+            <div class="line"></div>
+
+            ${items}
+
+            <div class="line"></div>
+
+            <div class="row">
+                <b>TOTAL</b>
+                <b>${rupiah(transaction.total)}</b>
+            </div>
+
+            <div class="row">
+                <span>Metode</span>
+                <span>${esc(transaction.method)}</span>
+            </div>
+
+            <div class="row">
+                <span>Uang diterima</span>
+                <span>${rupiah(transaction.received || 0)}</span>
+            </div>
+
+            <div class="row">
+                <span>Kembalian</span>
+                <span>${rupiah(transaction.change || 0)}</span>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="center">
+                Terima kasih telah berbelanja!
+            </div>
+        </body>
+        </html>
+    `);
+
+    w.document.close();
+
+    w.onload = function() {
+        w.focus();
+        w.print();
+    };
+}
+
+/* =========================
+   TAMPILAN HALAMAN
+========================= */
+
+// Buat pilihan kategori di luar template HTML utama agar backtick tidak bertabrakan.
+const categoryOptions = getCategories()
+    .map(category => `<option value="${esc(category.name)}">${esc(category.name)}</option>`)
+    .join('');
+
+document.getElementById('page').innerHTML = `
+    <div class="kasir-grid">
+
+        <div class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Daftar Produk</h2>
+                    <p>Pilih produk untuk dimasukkan ke keranjang.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input
+                    id="search"
+                    class="field"
+                    placeholder="Cari nama produk..."
+                >
+
+                <select id="category" class="field">
+                    <option value="">Semua Kategori</option>
+
+                    ${categoryOptions}
+                </select>
+            </div>
+
+            <div class="product-grid" id="products"></div>
+        </div>
+
+        <aside class="panel cart-panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Keranjang</h2>
+                    <p>Pesanan pelanggan</p>
+                </div>
+
+                <span class="pill" id="cartCount">0</span>
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+                <div>
+                    <span>Total Item</span>
+                    <b id="cartCount2">0</b>
+                </div>
+
+                <div class="grand">
+                    <span>Total Pembayaran</span>
+                    <span id="total">Rp 0</span>
+                </div>
+
+                <button
+                    id="checkout"
+                    class="btn primary"
+                    onclick="openPay()"
+                    disabled
+                >
+                    Lanjut Pembayaran
+                </button>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- MODAL PEMBAYARAN -->
+
+    <div class="modal-backdrop" id="paymentModal">
+        <div class="modal">
+            <h3>Pembayaran</h3>
+
+            <div class="modal-content">
+                <div class="notice">
+                    Total pembayaran:
+                    <b id="payTotal"></b>
+                </div>
+
+                <b>Metode Pembayaran</b>
+
+                <div class="payment-options" style="margin:12px 0">
+                    <label>
+                        <input type="radio" name="method" value="Tunai"
+                            onchange="selectPaymentMethod('Tunai')" checked>
+                        Tunai
+                    </label>
+
+                    <label>
+                        <input type="radio" name="method" value="QRIS"
+                            onchange="selectPaymentMethod('QRIS')">
+                        QRIS
+                    </label>
+
+                    <label>
+                        <input type="radio" name="method" value="Transfer"
+                            onchange="selectPaymentMethod('Transfer')">
+                        Transfer
+                    </label>
+                </div>
+
+                <!-- PEMBAYARAN TUNAI -->
+                <div id="cashSection">
+                    <div class="form-group">
+                        <label>Uang Diterima</label>
+                        <input
+                            id="cashReceived"
+                            type="number"
+                            min="0"
+                            oninput="calcChange()"
+                            placeholder="Masukkan nominal uang">
+                    </div>
+
+                    <label>Nominal Cepat</label>
+                    <div class="quick-cash">
+                        <button type="button" onclick="setCash(25000)">Rp25.000</button>
+                        <button type="button" onclick="setCash(50000)">Rp50.000</button>
+                        <button type="button" onclick="setCash(100000)">Rp100.000</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Uang Kembalian</label>
+                        <b id="change">Rp 0</b>
+                    </div>
+                </div>
+
+                <!-- PEMBAYARAN QRIS -->
+                <div id="qrisSection" style="display:none">
+                    <div class="payment-info">
+                        <h3>Scan QRIS Donutify</h3>
+                        <p>Arahkan kamera atau aplikasi pembayaran ke QR Code di bawah ini.</p>
+                        <p>Total yang harus dibayar</p>
+                        <h1 id="qrisTotal"></h1>
+                        <img
+                            src="../assets/images/qris.jpeg"
+                            alt="QRIS Donutify"
+                            class="qris-image">
+                        <p>Pastikan pembayaran telah diterima sebelum konfirmasi.</p>
+                    </div>
+                </div>
+
+                <!-- PEMBAYARAN TRANSFER -->
+                <div id="transferSection" style="display:none">
+                    <div class="payment-info">
+                        <h3>Transfer Bank BSI</h3>
+                        <p>Silakan transfer ke rekening Donutify berikut.</p>
+                        <img
+                            src="../assets/images/transfer.jpeg"
+                            alt="Rekening BSI Donutify"
+                            class="rekening-image">
+                        <p>Total yang harus dibayar</p>
+                        <h1 id="transferTotal"></h1>
+                        <p>Pastikan dana sudah masuk ke rekening sebelum konfirmasi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn" onclick="closePay()">
+                    Batal
+                </button>
+
+                <button class="btn primary" onclick="completePayment()">
+                    Konfirmasi Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SUKSES -->
+
+    <div class="modal-backdrop" id="successModal">
+        <div class="modal">
+            <h3>Pembayaran Berhasil!</h3>
+
+            <div class="modal-content" style="text-align:center">
+                <div style="font-size:48px;color:#46a56b">✓</div>
+
+                <p>Transaksi berhasil disimpan.</p>
+
+                <b id="invoiceNo"></b>
+                <h2 id="successTotal"></h2>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn soft" onclick="printReceipt()">
+                    Cetak Nota
+                </button>
+
+                <button
+                    class="btn primary"
+                    onclick="document.getElementById('successModal').classList.remove('show')"
+                >
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+`;
+
+/* =========================
+   EVENT DAN INISIALISASI
+========================= */
+
+document.getElementById('search').addEventListener(
+    'input',
+    drawProducts
+);
+
+document.getElementById('category').addEventListener(
+    'change',
+    drawProducts
+);
+
+drawProducts();
+drawCart();
+
+if (window.lucide) {
+    lucide.createIcons();
+}
+</script>
+
+</body>
+</html>

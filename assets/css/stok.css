@@ -1,0 +1,824 @@
+/* Donutify Manajemen Stok: layout lengkap + soft blush theme */
+.stock-page{max-width:1440px;margin:0 auto 32px}
+.stock-heading{margin:4px 0 19px}
+.stock-heading h2{margin:0 0 5px;color:#51434a;font-size:25px;font-weight:800}
+.stock-heading p{margin:0;color:#95858b;font-size:13px}
+.stock-alert{display:flex;gap:9px;padding:12px 15px;margin-bottom:17px;border:1px solid #efdce3;border-radius:10px;background:#fff6f8;color:#986276;font-size:12px}
+.stock-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.stock-summary-card{display:flex;align-items:center;gap:12px;min-height:76px;padding:13px 15px;border:1px solid #e5cbd4;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(100,70,80,.035)}
+.stock-summary-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:#f9eaf0;color:#bd7892}
+.stock-summary-card strong{display:block;color:#51434a;font-size:19px}
+.stock-summary-card span{display:block;margin-top:4px;color:#95858b;font-size:11px}
+.stock-panel{overflow:hidden;border:1px solid #e5cbd4;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(100,70,80,.04);margin-bottom:17px}
+.stock-panel-head{display:flex;align-items:center;gap:11px;padding:16px 18px;border-bottom:1px solid #e5cbd4;background:#f3dce5}
+.stock-panel-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:11px;background:#f8e7ed;color:#ad6681}
+.stock-panel-head h3,.stock-table-head h3{margin:0 0 4px;color:#51434a;font-size:14px;font-weight:800}
+.stock-panel-head p,.stock-table-head p{margin:0;color:#806b74;font-size:12px;line-height:1.5}
+.stock-form{display:grid;grid-template-columns:1.15fr .65fr 1.2fr auto;align-items:end;gap:13px;padding:18px;background:#fff4f7}
+.stock-form .form-group{margin:0;min-width:0}
+.stock-form label{display:block;margin-bottom:7px;color:#5c4d54;font-size:12px;font-weight:700}
+.stock-form input,.stock-form select,.stock-form textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #e5cbd4;border-radius:9px;background:#fff;color:#55484e;font:inherit;font-size:12px;outline:none}
+.stock-form input,.stock-form select{height:41px;padding:0 12px}
+.stock-form input:focus,.stock-form select:focus,.stock-form textarea:focus{border-color:#cf829d;box-shadow:0 0 0 3px rgba(207,130,157,.12)}
+.stock-form input::placeholder{color:#b0a3a8}
+.stock-submit{min-height:41px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;border:0;border-radius:9px;background:#cf829d;color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.stock-submit:hover{background:#bd6f8b}
+.stock-form-outgoing{grid-template-columns:1.15fr .65fr 1.2fr auto}
+.stock-form-outgoing .stock-detail-lainnya{grid-column:1/-1}
+.stock-form-outgoing .stock-detail-lainnya[hidden]{display:none!important}
+.stock-form-outgoing .stock-submit{min-width:165px}
+.stock-table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid #e5cbd4}
+.stock-count{padding:6px 10px;border-radius:20px;background:#f3dce5;color:#a45e79;font-size:10px;font-weight:800;white-space:nowrap}
+.stock-table-wrap{overflow-x:auto}
+.stock-table{width:100%;min-width:720px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12px}
+.stock-table th{padding:12px;background:#f3dce5;color:#765362;text-align:left;font-size:11px;font-weight:800;white-space:nowrap;border-bottom:1px solid #e5cbd4}
+.stock-table td{padding:10px 12px;color:#5b4d53;border-bottom:1px solid #ead9e0;vertical-align:middle}
+.stock-table tbody tr:last-child td{border-bottom:0}
+.stock-table tbody tr:hover td{background:#fff4f7}
+.stock-table:not(.stock-history-table) th:nth-child(1),.stock-table:not(.stock-history-table) td:nth-child(1){width:6%}
+.stock-table:not(.stock-history-table) th:nth-child(2),.stock-table:not(.stock-history-table) td:nth-child(2){width:36%}
+.stock-table:not(.stock-history-table) th:nth-child(3),.stock-table:not(.stock-history-table) td:nth-child(3){width:14%}
+.stock-table:not(.stock-history-table) th:nth-child(4),.stock-table:not(.stock-history-table) td:nth-child(4){width:15%;text-align:center}
+.stock-table:not(.stock-history-table) th:nth-child(5),.stock-table:not(.stock-history-table) td:nth-child(5){width:15%;text-align:center}
+.stock-table:not(.stock-history-table) th:nth-child(6),.stock-table:not(.stock-history-table) td:nth-child(6){width:14%}
+.stock-product-cell{display:flex;align-items:center;gap:10px;min-width:0}
+.stock-product-image,.stock-product-placeholder{width:42px;height:42px;min-width:42px;border:1px solid #e5cbd4;border-radius:11px;object-fit:cover;background:#fff7fa}
+.stock-product-placeholder{display:flex;align-items:center;justify-content:center;font-size:21px}
+.stock-product-details{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stock-product-name{display:block;color:#51434a;font-weight:600;font-size:12px;letter-spacing:0;line-height:1.4}
+.stock-product-code{display:block;color:#a09197;font-size:10px}
+.stock-badge{display:inline-flex;align-items:center;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}
+.stock-available{background:#e9f5ed;color:#4e8a62}
+.stock-low{background:#fff3dc;color:#a27a32}
+.stock-empty{background:#fbe9ed;color:#b56c81}
+.stock-history-date{white-space:nowrap;color:#786970}
+.stock-history-table{min-width:980px;table-layout:fixed}
+.stock-history-table th,.stock-history-table td{padding:10px 11px}
+.stock-history-table th:nth-child(1),.stock-history-table td:nth-child(1){width:4%}
+.stock-history-table th:nth-child(2),.stock-history-table td:nth-child(2){width:15%}
+.stock-history-table th:nth-child(3),.stock-history-table td:nth-child(3){width:19%}
+.stock-history-table th:nth-child(4),.stock-history-table td:nth-child(4){width:14%}
+.stock-history-table th:nth-child(5),.stock-history-table td:nth-child(5){width:11%}
+.stock-history-table th:nth-child(6),.stock-history-table td:nth-child(6){width:25%}
+.stock-history-table th:nth-child(7),.stock-history-table td:nth-child(7){width:12%}
+.stock-history-table td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stock-history-table .stock-product-name,.stock-history-table .stock-product-code{white-space:nowrap}
+.stock-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid #e5cbd4}
+.stock-pagination-info{color:#998990;font-size:11px}
+.stock-pagination-links{display:flex;align-items:center;gap:7px}
+.stock-page-link{min-width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid #eadfe4;border-radius:9px;background:#fff;color:#8b6d7a;font-size:12px;font-weight:800;text-decoration:none}
+.stock-page-link.active{border-color:#cf829d;background:#cf829d;color:#fff}
+.stock-page-link.disabled{opacity:.4;pointer-events:none}
+.stock-empty-state{padding:35px 15px!important;text-align:center;color:#998990!important}
+.stock-empty-state i{display:block;margin:0 auto 8px;color:#c78aa0}
+@media(max-width:1250px){.stock-form,.stock-form-outgoing{grid-template-columns:1fr 1fr}.stock-form-outgoing .stock-submit{width:fit-content}}
+@media(max-width:760px){.stock-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stock-summary{gap:8px}.stock-summary-card{padding:10px;gap:8px}.stock-summary-icon{width:33px;height:33px;flex-basis:33px}.stock-form,.stock-form-outgoing{grid-template-columns:1fr}.stock-submit,.stock-form-outgoing .stock-submit{width:100%}.stock-heading h2{font-size:22px}.stock-pagination{justify-content:center}.stock-pagination-info{width:100%;text-align:center}.stock-pagination-links{justify-content:center;flex-wrap:wrap}.stock-history-table{min-width:980px}}
+
+/* Dark mode konsisten pada semua komponen halaman stok */
+body.dark-mode .stock-page{color:#f3e8ed}
+body.dark-mode .stock-heading h2{color:#f8edf2}
+body.dark-mode .stock-heading p{color:#cbb9c2}
+body.dark-mode .stock-panel,body.dark-mode .stock-summary-card{background:#332a31!important;border-color:#51404a!important;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+body.dark-mode .stock-panel-head,body.dark-mode .stock-table-head{background:#40313b!important;border-color:#594653!important}
+body.dark-mode .stock-panel-head h3,body.dark-mode .stock-table-head h3,body.dark-mode .stock-summary-card strong{color:#f8edf2!important}
+body.dark-mode .stock-panel-head p,body.dark-mode .stock-table-head p,body.dark-mode .stock-summary-card span{color:#d0bdc7!important}
+body.dark-mode .stock-panel-icon,body.dark-mode .stock-summary-icon{background:#493440!important;color:#efb8cc!important}
+body.dark-mode .stock-form{background:#332a31!important}
+body.dark-mode .stock-form label{color:#f0e2e9!important}
+body.dark-mode .stock-form input,body.dark-mode .stock-form select,body.dark-mode .stock-form textarea{background:#292229!important;color:#f7edf1!important;border-color:#614b57!important}
+body.dark-mode .stock-form input::placeholder{color:#a995a0!important}
+body.dark-mode .stock-form select option{background:#292229!important;color:#f7edf1!important}
+body.dark-mode .stock-form input:focus,body.dark-mode .stock-form select:focus,body.dark-mode .stock-form textarea:focus{border-color:#d98ba8!important;box-shadow:0 0 0 3px rgba(217,139,168,.17)!important}
+body.dark-mode .stock-submit{background:#ad6985!important;color:#fff!important}
+body.dark-mode .stock-submit:hover{background:#bf7895!important}
+body.dark-mode .stock-table-wrap{background:#332a31!important}
+body.dark-mode .stock-table th{background:#493440!important;color:#f0cbd9!important;border-color:#614b57!important}
+body.dark-mode .stock-table td{background:#332a31!important;color:#e9dce3!important;border-color:#51404a!important}
+body.dark-mode .stock-table tbody tr:hover td{background:#40313c!important}
+body.dark-mode .stock-product-name{color:#f7edf1!important;font-weight:600!important}
+body.dark-mode .stock-product-code,body.dark-mode .stock-history-date{color:#c5b0bb!important}
+body.dark-mode .stock-product-image,body.dark-mode .stock-product-placeholder{background:#40313c!important;border-color:#614b57!important}
+body.dark-mode .stock-available{background:#294637!important;color:#a9dfba!important}
+body.dark-mode .stock-low{background:#51432f!important;color:#f0d39a!important}
+body.dark-mode .stock-empty{background:#533640!important;color:#f1b5c4!important}
+body.dark-mode .stock-count{background:#59404e!important;color:#f2c7d7!important}
+body.dark-mode .stock-pagination{background:#332a31!important;border-color:#51404a!important}
+body.dark-mode .stock-pagination-info{color:#cbb9c2!important}
+body.dark-mode .stock-page-link{background:#292229!important;color:#e9dce3!important;border-color:#594653!important}
+body.dark-mode .stock-page-link:hover{background:#493440!important;border-color:#cf829d!important}
+body.dark-mode .stock-page-link.active{background:#ad6985!important;border-color:#ad6985!important;color:#fff!important}
+body.dark-mode .stock-alert{background:#40313c!important;color:#f1c6d6!important;border-color:#594653!important}
+body.dark-mode .stock-empty-state{background:#332a31!important;color:#cbb9c2!important}
+body.dark-mode .stock-empty-state i{color:#e5a2bb!important}
+
+/* =========================================================
+   COMPACT LAYOUT - Manajemen Stok Donutify
+   Memperkecil jarak, kartu, form, dan tabel tanpa mengubah fungsi.
+   ========================================================= */
+.stock-page{max-width:1360px;margin:0 auto 22px}
+.stock-heading{margin:2px 0 14px}
+.stock-heading h2{font-size:22px;margin-bottom:4px}
+.stock-heading p{font-size:12px}
+.stock-alert{padding:9px 12px;margin-bottom:12px;font-size:11px}
+.stock-summary{gap:10px;margin-bottom:13px}
+.stock-summary-card{min-height:64px;padding:10px 12px;gap:10px;border-radius:11px}
+.stock-summary-icon{width:34px;height:34px;flex-basis:34px;border-radius:9px}
+.stock-summary-icon svg{width:19px;height:19px}
+.stock-summary-card strong{font-size:17px}
+.stock-summary-card span{font-size:10px;margin-top:3px}
+.stock-panel{border-radius:12px;margin-bottom:13px}
+.stock-panel-head{gap:9px;padding:12px 15px}
+.stock-panel-icon{width:32px;height:32px;flex-basis:32px;border-radius:9px}
+.stock-panel-icon svg{width:18px;height:18px}
+.stock-panel-head h3,.stock-table-head h3{font-size:13px;margin-bottom:3px}
+.stock-panel-head p,.stock-table-head p{font-size:11px;line-height:1.4}
+.stock-form{gap:10px;padding:13px 15px}
+.stock-form label{font-size:11px;margin-bottom:5px}
+.stock-form input,.stock-form select{height:36px;padding:0 10px;font-size:11px;border-radius:8px}
+.stock-submit{min-height:36px;padding:0 12px;font-size:11px;border-radius:8px}
+.stock-form-outgoing .stock-submit{min-width:145px}
+.stock-table-head{padding:12px 15px}
+.stock-count{padding:5px 9px;font-size:9px}
+.stock-table{font-size:11px}
+.stock-table th{padding:9px 10px;font-size:10px}
+.stock-table td{padding:8px 10px}
+.stock-product-image,.stock-product-placeholder{width:36px;height:36px;min-width:36px;border-radius:9px}
+.stock-product-placeholder{font-size:18px}
+.stock-product-cell{gap:8px}
+.stock-product-name{font-size:11px}
+.stock-product-code{font-size:9px}
+.stock-badge{padding:5px 8px;font-size:9px}
+.stock-history-table th,.stock-history-table td{padding:8px 9px}
+.stock-pagination{padding:10px 15px}
+.stock-pagination-info{font-size:10px}
+.stock-page-link{min-width:31px;height:31px;padding:0 8px;font-size:11px;border-radius:8px}
+.stock-empty-state{padding:25px 12px!important}
+
+@media(max-width:1250px){
+  .stock-form,.stock-form-outgoing{gap:9px;padding:12px}
+}
+@media(max-width:760px){
+  .stock-heading h2{font-size:20px}
+  .stock-summary{gap:8px}
+  .stock-summary-card{min-height:58px;padding:9px}
+  .stock-panel-head,.stock-table-head{padding:11px 12px}
+}
+@media(max-width:520px){
+  .stock-form,.stock-form-outgoing{gap:10px;padding:12px}
+  .stock-summary-card strong{font-size:16px}
+}
+
+
+/* Samakan ketebalan teks kategori dan stok minimum dengan stok saat ini */
+.stock-table:not(.stock-history-table) tbody td:nth-child(3),
+.stock-table:not(.stock-history-table) tbody td:nth-child(4),
+.stock-table:not(.stock-history-table) tbody td:nth-child(5) {
+    font-weight: 600;
+    color: #5b4d53;
+}
+
+body.dark-mode .stock-table:not(.stock-history-table) tbody td:nth-child(3),
+body.dark-mode .stock-table:not(.stock-history-table) tbody td:nth-child(4),
+body.dark-mode .stock-table:not(.stock-history-table) tbody td:nth-child(5) {
+    color: #e9dce3 !important;
+}
+
+
+/* Tema soft blush disamakan dengan banner dashboard Admin */
+/* Donutify - Soft blush theme
+   Letakkan file ini setelah stok.css pada halaman admin/stok.html.
+   Palet disamakan dengan banner "Selamat Datang, Admin!".
+*/
+
+.stock-page {
+    --stock-blush: #fff0ee;
+    --stock-blush-soft: #fff8f6;
+    --stock-blush-head: #fae7e8;
+    --stock-rose-border: #eedcdd;
+    --stock-rose-text: #874f61;
+    --stock-rose-muted: #987f86;
+    --stock-rose-button: #c87994;
+}
+
+/* Judul dan pesan */
+.stock-heading h2 {
+    color: #704457;
+}
+.stock-heading p {
+    color: #927d83;
+}
+.stock-alert {
+    background: #fff8f6;
+    border-color: #eadfda;
+    color: #80666d;
+}
+
+/* Kartu ringkasan */
+.stock-summary-card {
+    background: #fffdfc;
+    border-color: var(--stock-rose-border);
+    box-shadow: 0 4px 14px rgba(112, 68, 87, .035);
+}
+.stock-summary-icon {
+    background: var(--stock-blush);
+    color: var(--stock-rose-button);
+}
+.stock-summary-card strong {
+    color: #51434a;
+}
+.stock-summary-card span {
+    color: #927f85;
+}
+
+/* Panel stok masuk/keluar: pink hanya sebagai aksen lembut */
+.stock-panel {
+    background: #fffdfc;
+    border-color: var(--stock-rose-border);
+    box-shadow: 0 5px 16px rgba(112, 68, 87, .035);
+}
+.stock-panel-head {
+    background: var(--stock-blush);
+    border-bottom-color: var(--stock-rose-border);
+}
+.stock-panel-icon {
+    background: #fffaf9;
+    color: var(--stock-rose-button);
+}
+.stock-panel-head h3,
+.stock-table-head h3 {
+    color: #704457;
+}
+.stock-panel-head p,
+.stock-table-head p {
+    color: #8d777e;
+}
+.stock-form {
+    background: #fffaf9;
+}
+.stock-form label {
+    color: #5c4d54;
+}
+.stock-form input,
+.stock-form select,
+.stock-form textarea {
+    border-color: #e9dfe0;
+    background: #fff;
+    color: #55484e;
+}
+.stock-form input:focus,
+.stock-form select:focus,
+.stock-form textarea:focus {
+    border-color: #c98a9c;
+    box-shadow: 0 0 0 3px rgba(201, 138, 156, .11);
+}
+
+/* Tombol menggunakan pink dusty yang sama dengan tombol utama dashboard */
+.stock-submit {
+    background: var(--stock-rose-button);
+    color: #fff;
+}
+.stock-submit:hover {
+    background: #b96d88;
+}
+
+/* Daftar stok dan riwayat */
+.stock-table-head {
+    border-bottom-color: var(--stock-rose-border);
+    background: #fffdfc;
+}
+.stock-count {
+    background: var(--stock-blush);
+    color: var(--stock-rose-text);
+}
+.stock-table th {
+    background: #f7e8e9;
+    color: #765362;
+    border-bottom-color: var(--stock-rose-border);
+}
+.stock-table td {
+    border-bottom-color: #eee4e4;
+}
+.stock-table tbody tr:hover td {
+    background: #fff9f7;
+}
+.stock-product-image,
+.stock-product-placeholder {
+    border-color: #eee1e1;
+    background: #fffaf9;
+}
+.stock-product-name {
+    color: #51434a;
+}
+.stock-product-code,
+.stock-history-date {
+    color: #9a858b;
+}
+
+/* Status stok tetap hijau/kuning/merah agar mudah dibedakan */
+.stock-available {
+    background: #e9f5ed;
+    color: #4e8a62;
+}
+.stock-low {
+    background: #fff3dc;
+    color: #a27a32;
+}
+.stock-empty {
+    background: #fbe9ed;
+    color: #b56c81;
+}
+
+/* Pagination */
+.stock-pagination {
+    border-top-color: var(--stock-rose-border);
+}
+.stock-page-link {
+    border-color: #eadfe4;
+    background: #fff;
+    color: #806875;
+}
+.stock-page-link.active {
+    border-color: var(--stock-rose-button);
+    background: var(--stock-rose-button);
+    color: #fff;
+}
+.stock-page-link:hover:not(.active) {
+    background: var(--stock-blush-soft);
+    border-color: #d9b7c1;
+}
+
+/* Dark mode tetap dipertahankan */
+body.dark-mode .stock-panel,
+body.dark-mode .stock-summary-card,
+body.dark-mode .stock-table-head {
+    background: #332a31 !important;
+    border-color: #51404a !important;
+}
+body.dark-mode .stock-panel-head {
+    background: #40313b !important;
+    border-color: #594653 !important;
+}
+body.dark-mode .stock-form {
+    background: #332a31 !important;
+}
+body.dark-mode .stock-table th {
+    background: #493440 !important;
+    color: #f0cbd9 !important;
+}
+body.dark-mode .stock-table td {
+    background: #332a31 !important;
+    color: #e9dce3 !important;
+}
+body.dark-mode .stock-table tbody tr:hover td {
+    background: #40313c !important;
+}
+body.dark-mode .stock-submit {
+    background: #ad6985 !important;
+    color: #fff !important;
+}
+body.dark-mode .stock-submit:hover {
+    background: #bf7895 !important;
+}
+body.dark-mode .stock-count {
+    background: #59404e !important;
+    color: #f2c7d7 !important;
+}
+
+/* Filter daftar stok dan riwayat: styling khusus agar tidak kembali ke tampilan browser default */
+.stock-filter-form{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) 210px auto auto;
+  align-items:center;
+  gap:10px;
+  padding:14px 18px;
+  border-bottom:1px solid #ead9e0;
+  background:#fff;
+}
+.stock-filter-search{position:relative;min-width:0}
+.stock-filter-search i,.stock-filter-search svg{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:17px;height:17px;color:#a88b97;pointer-events:none;
+}
+.stock-filter-search input{
+  display:block;width:100%;height:41px;box-sizing:border-box;
+  padding:0 13px 0 39px;border:1px solid #e5cbd4;border-radius:9px;
+  background:#fff;color:#55484e;font:inherit;font-size:12px;outline:none;
+}
+.stock-filter-form select,.stock-history-filter select{
+  height:41px;min-width:0;box-sizing:border-box;padding:0 34px 0 12px;
+  border:1px solid #e5cbd4;border-radius:9px;background:#fff;color:#55484e;
+  font:inherit;font-size:12px;outline:none;
+}
+.stock-filter-search input:focus,.stock-filter-form select:focus,.stock-history-filter select:focus{
+  border-color:#cf829d;box-shadow:0 0 0 3px rgba(207,130,157,.12);
+}
+.stock-filter-button,.stock-filter-reset{
+  min-height:41px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 16px;border:0;border-radius:9px;text-decoration:none;
+  font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;
+}
+.stock-filter-button{background:#cf829d;color:#fff}
+.stock-filter-button:hover{background:#bd6f8b}
+.stock-filter-reset{background:#f8e9ef;color:#a45e79}
+.stock-history-filter{
+  display:flex;align-items:center;gap:10px;padding:13px 18px;
+  border-bottom:1px solid #ead9e0;background:#fff;
+}
+.stock-history-filter label{color:#76656d;font-size:12px;font-weight:700;white-space:nowrap}
+.stock-history-filter select{min-width:190px}
+@media(max-width:760px){
+  .stock-filter-form{grid-template-columns:minmax(0,1fr) minmax(145px, .7fr);}
+  .stock-filter-form .stock-filter-button,.stock-filter-form .stock-filter-reset{width:100%}
+}
+@media(max-width:520px){
+  .stock-filter-form{grid-template-columns:1fr;padding:12px}
+  .stock-history-filter{align-items:stretch;flex-direction:column;padding:12px}
+  .stock-history-filter select{width:100%}
+}
+body.dark-mode .stock-filter-form,body.dark-mode .stock-history-filter{background:#332a31!important;border-color:#51404a!important}
+body.dark-mode .stock-filter-search input,body.dark-mode .stock-filter-form select,body.dark-mode .stock-history-filter select{background:#292229!important;color:#f7edf1!important;border-color:#614b57!important}
+body.dark-mode .stock-history-filter label{color:#e9dce3!important}
+
+/* Tombol Reset filter daftar stok */
+.stock-reset-button{
+  min-height:41px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 18px;
+  border:1px solid #efd5df;
+  border-radius:9px;
+  background:#f8e9ef;
+  color:#a45e79;
+  text-decoration:none;
+  font:inherit;
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.stock-reset-button:hover{
+  background:#cf829d;
+  border-color:#cf829d;
+  color:#fff;
+}
+
+
+/* =========================================================
+   DONUTIFY - FINAL VISUAL POLISH MANAJEMEN STOK
+   Diselaraskan dengan halaman Produk dan Kategori.
+   ========================================================= */
+
+.stock-page {
+    max-width: 1360px;
+    margin: 0 auto 24px;
+}
+
+.stock-heading {
+    margin: 3px 0 16px;
+}
+
+.stock-heading h2 {
+    font-size: 23px;
+    letter-spacing: -.45px;
+}
+
+.stock-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.stock-summary {
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stock-summary-card {
+    min-height: 72px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.stock-summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(112, 68, 87, .08);
+}
+
+.stock-summary-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    border-radius: 11px;
+}
+
+.stock-summary-card strong {
+    font-size: 20px;
+    letter-spacing: -.3px;
+}
+
+.stock-summary-card span {
+    font-size: 10.5px;
+}
+
+.stock-panel {
+    margin-bottom: 16px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(112, 68, 87, .045);
+}
+
+.stock-panel-head,
+.stock-table-head {
+    padding: 14px 17px;
+}
+
+.stock-panel-head {
+    gap: 11px;
+}
+
+.stock-panel-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    border-radius: 10px;
+}
+
+.stock-panel-head h3,
+.stock-table-head h3 {
+    font-size: 14px;
+}
+
+.stock-panel-head p,
+.stock-table-head p {
+    font-size: 11px;
+}
+
+.stock-form,
+.stock-form-outgoing {
+    gap: 12px;
+    padding: 16px 17px;
+}
+
+.stock-form label {
+    margin-bottom: 6px;
+    font-size: 11px;
+}
+
+.stock-form input,
+.stock-form select {
+    height: 39px;
+    border-radius: 9px;
+    font-size: 11.5px;
+}
+
+.stock-submit {
+    min-height: 39px;
+    padding: 0 15px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    box-shadow: 0 4px 10px rgba(190, 105, 137, .12);
+    transition: background .18s ease, transform .18s ease;
+}
+
+.stock-submit:hover {
+    transform: translateY(-1px);
+}
+
+.stock-filter-form {
+    gap: 9px;
+    padding: 13px 16px;
+}
+
+.stock-filter-search input,
+.stock-filter-form select {
+    height: 39px;
+    border-radius: 9px;
+    font-size: 11.5px;
+}
+
+.stock-filter-button,
+.stock-reset-button {
+    min-height: 39px;
+    border-radius: 9px;
+    font-size: 11.5px;
+}
+
+.stock-reset-button {
+    border: 1px solid #efd5df;
+    transition: .18s ease;
+}
+
+.stock-reset-button:hover {
+    background: #cf829d;
+    border-color: #cf829d;
+    color: #fff;
+}
+
+.stock-table {
+    font-size: 11.5px;
+}
+
+.stock-table th {
+    padding: 11px 10px;
+    font-size: 10.5px;
+    letter-spacing: .1px;
+}
+
+.stock-table td {
+    padding: 10px 11px;
+    font-size: 11px;
+}
+
+.stock-table tbody tr {
+    transition: background .18s ease;
+}
+
+.stock-product-image,
+.stock-product-placeholder {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+}
+
+.stock-product-name {
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.stock-product-code {
+    font-size: 9.5px;
+}
+
+.stock-badge {
+    padding: 6px 9px;
+    font-size: 9.5px;
+}
+
+.stock-count {
+    padding: 6px 10px;
+    font-size: 9.5px;
+}
+
+.stock-history-filter {
+    gap: 10px;
+    padding: 12px 16px;
+}
+
+.stock-history-filter select {
+    height: 38px;
+    border-radius: 9px;
+    font-size: 11.5px;
+}
+
+.stock-pagination {
+    padding: 12px 16px;
+}
+
+.stock-page-link {
+    min-width: 33px;
+    height: 33px;
+    border-radius: 9px;
+}
+
+.stock-alert {
+    border-radius: 11px;
+    padding: 10px 13px;
+    font-size: 11.5px;
+}
+
+/* Dark mode: pastikan semua elemen baru tetap terbaca. */
+body.dark-mode .stock-summary-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+body.dark-mode .stock-filter-button {
+    background: #ad6985 !important;
+    color: #fff !important;
+}
+
+body.dark-mode .stock-reset-button {
+    background: #493440 !important;
+    color: #f0c5d5 !important;
+    border-color: #6b4b5b !important;
+}
+
+body.dark-mode .stock-reset-button:hover {
+    background: #ad6985 !important;
+    border-color: #ad6985 !important;
+    color: #fff !important;
+}
+
+body.dark-mode .stock-filter-search input:focus,
+body.dark-mode .stock-filter-form select:focus,
+body.dark-mode .stock-history-filter select:focus {
+    border-color: #d98ba8 !important;
+    box-shadow: 0 0 0 3px rgba(217, 139, 168, .17) !important;
+}
+
+/* Responsive form dan filter */
+@media (max-width: 1250px) {
+    .stock-form,
+    .stock-form-outgoing {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    }
+
+    .stock-form .stock-submit {
+        width: fit-content;
+    }
+}
+
+@media (max-width: 760px) {
+    .stock-heading h2 {
+        font-size: 21px;
+    }
+
+    .stock-summary {
+        gap: 9px;
+    }
+
+    .stock-summary-card {
+        min-height: 65px;
+        padding: 10px;
+    }
+
+    .stock-form,
+    .stock-form-outgoing {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stock-form .form-group:nth-child(4),
+    .stock-form-outgoing .form-group:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+
+    .stock-filter-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stock-filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .stock-filter-button,
+    .stock-reset-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .stock-form,
+    .stock-form-outgoing {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-form .form-group:nth-child(4),
+    .stock-form-outgoing .form-group:nth-child(4) {
+        grid-column: auto;
+    }
+
+    .stock-form .stock-submit {
+        width: 100%;
+    }
+
+    .stock-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-filter-search {
+        grid-column: auto;
+    }
+}
+
+
+/* Pagination riwayat stok: 10 catatan per halaman, tanpa batas total riwayat. */
+.stock-history-pagination {
+    border-top: 1px solid #ead8df;
+    background: #fffdfd;
+}
+.stock-history-pagination .stock-page-link.disabled {
+    pointer-events: none;
+    opacity: .4;
+}
+.stock-history-pagination .stock-page-link.active {
+    box-shadow: 0 3px 9px rgba(190, 105, 137, .16);
+}
+body.dark-mode .stock-history-pagination {
+    background: #332a31 !important;
+    border-color: #51404a !important;
+}
+@media (max-width: 520px) {
+    .stock-history-pagination {
+        justify-content: center;
+    }
+    .stock-history-pagination .stock-pagination-info {
+        width: 100%;
+        text-align: center;
+    }
+    .stock-history-pagination .stock-pagination-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

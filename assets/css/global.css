@@ -1,0 +1,49 @@
+/* =================================
+   GLOBAL CSS - DONUTIFY
+   Pengaturan warna dan dasar website
+================================= */
+
+:root {
+    --pink: #E8A7BD;
+    --pink-dark: #D982A2;
+    --pink-light: #F8E4EA;
+    --cream: #FFF9F2;
+    --white: #FFFFFF;
+
+    --text: #4A3B40;
+    --muted: #9B8B90;
+    --border: #F0DDE3;
+
+    --shadow: 0 4px 15px rgba(120, 70, 90, 0.08);
+}
+
+/* Pengaturan dasar halaman */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* Tampilan link */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Tampilan tombol */
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Gambar */
+img {
+    max-width: 100%;
+}

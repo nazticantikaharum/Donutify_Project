@@ -1,0 +1,1600 @@
+
+/* =========================================
+   DONUTIFY - MAIN LAYOUT
+   Compact, Clean & Responsive
+========================================= */
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: #FFFCF8;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+#sidebar.sidebar {
+    width: 230px !important;
+    min-width: 230px !important;
+    max-width: 230px !important;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: #F8E8ED;
+    padding: 14px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+}
+
+/* BRAND DONUTIFY */
+
+#sidebar .sidebar-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 75px !important;
+    min-height: 75px !important;
+    padding: 0 7px !important;
+    margin: 0 0 15px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+}
+
+#sidebar .sidebar-brand img {
+    display: block !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    max-width: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+    object-fit: contain !important;
+    flex: 0 0 58px !important;
+}
+
+#sidebar .sidebar-brand span {
+    display: block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 140px !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    color: #CC7894 !important;
+    white-space: nowrap !important;
+}
+
+/* KELOMPOK MENU */
+
+#sidebar .sidebar-section {
+    margin-bottom: 15px !important;
+    flex-shrink: 0;
+}
+
+#sidebar .sidebar-label {
+    display: block !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    color: #9F8992 !important;
+    padding: 0 11px !important;
+    margin: 10px 0 9px !important;
+    line-height: 1.4 !important;
+}
+
+/* ITEM MENU */
+
+#sidebar .menu-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    margin: 2px 3px !important;
+    border-radius: 8px !important;
+    color: #59434D !important;
+    text-decoration: none !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    transition: .2s ease;
+}
+
+#sidebar .menu-item > span:last-child {
+    font-size: 11px !important;
+}
+
+#sidebar .menu-item:hover {
+    background: #F1D5DE !important;
+    color: #754456 !important;
+}
+
+#sidebar .menu-item.active {
+    background: #EBC4D1 !important;
+    color: #754456 !important;
+    font-weight: 600 !important;
+}
+
+/* IKON MENU */
+
+#sidebar .menu-icon {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#sidebar .menu-icon i,
+#sidebar .menu-icon svg {
+    display: block;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    max-width: 16px;
+    stroke: #A66D82;
+    stroke-width: 1.8;
+    fill: none;
+}
+
+#sidebar .menu-item.active .menu-icon svg,
+#sidebar .menu-item:hover .menu-icon svg {
+    stroke: #754456;
+}
+
+/* =========================================
+   PROFIL SIDEBAR
+========================================= */
+
+.sidebar-profile-area {
+    position: relative;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(180, 120, 145, .22);
+    flex-shrink: 0;
+}
+
+.sidebar button.sidebar-profile {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 5px 7px;
+    margin: 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    color: #59434D;
+    cursor: pointer;
+    text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+}
+
+.sidebar button.sidebar-profile:hover {
+    background: rgba(207, 130, 151, .13);
+}
+
+/* AVATAR */
+
+.sidebar .profile-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    background: #D17F9B;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* INFORMASI PROFIL */
+
+.sidebar .profile-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+    text-align: left;
+}
+
+.sidebar .profile-info strong {
+    display: block;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #59434D;
+    font-weight: 700;
+}
+
+.sidebar .profile-info small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.3;
+    color: #9C8790;
+}
+
+/* PANAH PROFIL */
+
+.sidebar .profile-arrow {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    stroke: #9B7180;
+    fill: none;
+    flex-shrink: 0;
+    transition: transform .2s;
+}
+
+.sidebar .sidebar-profile[aria-expanded="true"] .profile-arrow {
+    transform: rotate(180deg);
+}
+
+/* DROPDOWN PROFIL */
+
+.sidebar .profile-dropdown {
+    display: none;
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: calc(100% + 8px);
+    padding: 8px;
+    background: #FFFCFA;
+    border: 1px solid #EAD7DE;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(100, 60, 75, .12);
+    z-index: 1200;
+}
+
+.sidebar .profile-dropdown.show {
+    display: block;
+}
+
+.sidebar .profile-dropdown-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px;
+    border-bottom: 1px solid #F0E2E7;
+    margin-bottom: 5px;
+}
+
+.sidebar .profile-dropdown-info strong {
+    font-size: 12px;
+    color: #59434D;
+}
+
+.sidebar .profile-dropdown-info small {
+    font-size: 10px;
+    color: #9C8790;
+}
+
+.sidebar a.profile-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 36px;
+    padding: 8px 10px;
+    color: #59434D;
+    text-decoration: none;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.sidebar .profile-dropdown-item i,
+.sidebar .profile-dropdown-item svg {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px;
+    max-width: 16px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+}
+
+.sidebar .profile-dropdown-item:hover {
+    background: #F9EAF0;
+}
+
+.sidebar .profile-dropdown-item.logout-item {
+    color: #C65D72;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #FFFCF8;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    width: 100%;
+    min-height: 66px;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #FFFCF8;
+    border-bottom: 1px solid #F0E5E8;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.topbar-left h2 {
+    margin: 0;
+    color: #59434D;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.topbar-left p {
+    margin: 3px 0 0;
+    color: #A18C94;
+    font-size: 11px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* TOMBOL MENU MOBILE */
+
+.menu-toggle {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: #F8E8ED;
+    color: #A65E76;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* PROFIL TOPBAR */
+
+.topbar .user-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.topbar .user-avatar {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 50%;
+    background: #D17F9B;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.topbar .user-info > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.topbar .user-info strong {
+    color: #59434D;
+    font-size: 12px;
+}
+
+.topbar .user-info small {
+    color: #9C8790;
+    font-size: 10px;
+}
+
+/* TANGGAL TOPBAR */
+
+.topbar-date {
+    color: #9C8790;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-content {
+    flex: 1;
+    width: 100%;
+    padding: 18px 22px;
+    min-width: 0;
+}
+
+/* =========================================
+   TOMBOL MODE GELAP
+========================================= */
+
+.theme-toggle {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #EAD5DE !important;
+    border-radius: 11px !important;
+    background: #F8E8ED !important;
+    font-size: 21px !important;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: #EBC4D1 !important;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode,
+body.dark-mode .app-container,
+body.dark-mode .main-content {
+    background: #29232A !important;
+}
+
+/* SIDEBAR */
+
+body.dark-mode #sidebar.sidebar {
+    background: #302832 !important;
+}
+
+body.dark-mode #sidebar .sidebar-brand span {
+    color: #E5A7BC !important;
+}
+
+body.dark-mode #sidebar .sidebar-label {
+    color: #C2AEB7 !important;
+}
+
+/* MENU */
+
+body.dark-mode #sidebar .menu-item {
+    color: #F0DDE5 !important;
+    background: transparent !important;
+}
+
+body.dark-mode #sidebar .menu-item:hover {
+    background: #493943 !important;
+    color: #FFFFFF !important;
+}
+
+body.dark-mode #sidebar .menu-item.active {
+    background: #604454 !important;
+    color: #FFFFFF !important;
+}
+
+body.dark-mode #sidebar .menu-icon svg {
+    stroke: #D5A6B8 !important;
+}
+
+body.dark-mode #sidebar .menu-item.active .menu-icon svg {
+    stroke: #FFFFFF !important;
+}
+
+/* PROFIL SIDEBAR */
+
+body.dark-mode #sidebar .sidebar-profile-area {
+    border-top-color: rgba(220, 180, 195, .2) !important;
+}
+
+body.dark-mode #sidebar button.sidebar-profile {
+    color: #F8EDF1 !important;
+    background: transparent !important;
+}
+
+body.dark-mode #sidebar button.sidebar-profile:hover {
+    background: #493943 !important;
+}
+
+body.dark-mode #sidebar .profile-info strong {
+    color: #F8EDF1 !important;
+}
+
+body.dark-mode #sidebar .profile-info small {
+    color: #C2AEB7 !important;
+}
+
+body.dark-mode #sidebar .profile-arrow {
+    stroke: #D5A6B8 !important;
+}
+
+/* DROPDOWN PROFIL */
+
+body.dark-mode #sidebar .profile-dropdown {
+    background: #382F38 !important;
+    border-color: #51434D !important;
+}
+
+body.dark-mode #sidebar .profile-dropdown-info {
+    border-color: #51434D !important;
+}
+
+body.dark-mode #sidebar .profile-dropdown-info strong,
+body.dark-mode #sidebar .profile-dropdown-item {
+    color: #F8EDF1 !important;
+}
+
+body.dark-mode #sidebar .profile-dropdown-info small {
+    color: #C2AEB7 !important;
+}
+
+body.dark-mode #sidebar .profile-dropdown-item:hover {
+    background: #493943 !important;
+}
+
+body.dark-mode #sidebar .profile-dropdown-item.logout-item {
+    color: #E58DA3 !important;
+}
+
+/* TOPBAR */
+
+body.dark-mode .topbar {
+    background: #302832 !important;
+    border-bottom-color: #493B45 !important;
+}
+
+body.dark-mode .topbar-left h2,
+body.dark-mode .topbar .user-info strong {
+    color: #F8EDF1 !important;
+}
+
+body.dark-mode .topbar-left p,
+body.dark-mode .topbar .user-info small {
+    color: #C2AEB7 !important;
+}
+
+body.dark-mode .topbar-date {
+    color: #D8C5CE !important;
+}
+
+/* TOMBOL DARK MODE */
+
+body.dark-mode .theme-toggle {
+    background: #493943 !important;
+    border-color: #66505E !important;
+    color: #FFFFFF !important;
+}
+
+/* MENU MOBILE */
+
+body.dark-mode .menu-toggle {
+    background: #493943 !important;
+    color: #F0DDE5 !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+    #sidebar.sidebar {
+        width: 215px !important;
+        min-width: 215px !important;
+        max-width: 215px !important;
+    }
+
+    .topbar {
+        padding: 10px 18px;
+    }
+
+    .page-content {
+        padding: 16px 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    #sidebar.sidebar {
+        position: fixed;
+        left: -240px;
+        top: 0;
+        bottom: 0;
+        width: 230px !important;
+        min-width: 230px !important;
+        max-width: 230px !important;
+        height: 100vh;
+        transition: left .25s ease;
+        box-shadow: none;
+    }
+
+    #sidebar.sidebar.active {
+        left: 0;
+        box-shadow: 5px 0 25px rgba(60, 35, 45, .12);
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .topbar {
+        min-height: 60px;
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .topbar-left h2 {
+        font-size: 16px;
+    }
+
+    .topbar-left p {
+        font-size: 10px;
+    }
+
+    .topbar-right {
+        gap: 7px;
+    }
+
+    .page-content {
+        padding: 14px 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    .topbar .user-info > div:last-child {
+        display: none;
+    }
+
+    .topbar-date {
+        padding: 0 7px;
+        font-size: 10px;
+    }
+
+    .topbar-right {
+        gap: 6px;
+    }
+}
+
+
+/* =========================================
+   FINAL FIX - DONUTIFY SIDEBAR DARK MODE
+========================================= */
+
+html body.dark-mode #sidebar.sidebar {
+    background: #302832 !important;
+    background-color: #302832 !important;
+    background-image: none !important;
+}
+
+/* BRAND */
+html body.dark-mode #sidebar .sidebar-brand {
+    background: transparent !important;
+}
+
+html body.dark-mode #sidebar .sidebar-brand span {
+    color: #E5A7BC !important;
+}
+
+/* LABEL MENU */
+html body.dark-mode #sidebar .sidebar-label {
+    color: #C2AEB7 !important;
+}
+
+/* MENU */
+html body.dark-mode #sidebar a.menu-item {
+    background-color: transparent !important;
+    color: #F0DDE5 !important;
+}
+
+/* MENU AKTIF */
+html body.dark-mode #sidebar a.menu-item.active {
+    background: #604454 !important;
+    color: #FFFFFF !important;
+}
+
+/* MENU HOVER */
+html body.dark-mode #sidebar a.menu-item:hover {
+    background: #493943 !important;
+    color: #FFFFFF !important;
+}
+
+/* IKON */
+html body.dark-mode #sidebar .menu-icon svg {
+    stroke: #D5A6B8 !important;
+}
+
+html body.dark-mode #sidebar .menu-item.active .menu-icon svg {
+    stroke: #FFFFFF !important;
+}
+
+/* PROFIL */
+html body.dark-mode #sidebar .sidebar-profile-area {
+    border-top-color: rgba(220, 180, 195, .2) !important;
+}
+
+html body.dark-mode #sidebar .sidebar-profile {
+    background: transparent !important;
+    color: #F8EDF1 !important;
+}
+
+html body.dark-mode #sidebar .profile-info strong {
+    color: #F8EDF1 !important;
+}
+
+html body.dark-mode #sidebar .profile-info small {
+    color: #C2AEB7 !important;
+}
+
+/* DROPDOWN */
+html body.dark-mode #sidebar .profile-dropdown {
+    background: #382F38 !important;
+    border-color: #51434D !important;
+}
+
+html body.dark-mode #sidebar .profile-dropdown-info strong,
+html body.dark-mode #sidebar .profile-dropdown-item {
+    color: #F8EDF1 !important;
+}
+
+html body.dark-mode #sidebar .profile-dropdown-info small {
+    color: #C2AEB7 !important;
+}
+
+
+/* =========================================
+   DONUTIFY ROSE SIDEBAR - LIGHT MODE
+   Diselaraskan dengan tombol Terapkan dashboard
+========================================= */
+body:not(.dark-mode) #sidebar.sidebar {
+    background: linear-gradient(180deg, #B95378 0%, #A9476D 100%) !important;
+    background-color: #B95378 !important;
+}
+
+/* Brand */
+body:not(.dark-mode) #sidebar .sidebar-brand span {
+    color: #FFFFFF !important;
+}
+
+/* Label kelompok menu */
+body:not(.dark-mode) #sidebar .sidebar-label {
+    color: #FBE8EF !important;
+}
+
+/* Menu normal, hover, dan aktif */
+body:not(.dark-mode) #sidebar a.menu-item {
+    color: #FFF8FA !important;
+    background: transparent !important;
+}
+body:not(.dark-mode) #sidebar a.menu-item:hover {
+    background: rgba(255, 255, 255, .16) !important;
+    color: #FFFFFF !important;
+}
+body:not(.dark-mode) #sidebar a.menu-item.active {
+    background: #E58BA8 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Ikon menu */
+body:not(.dark-mode) #sidebar .menu-icon svg,
+body:not(.dark-mode) #sidebar .menu-icon i {
+    stroke: #FFEAF1 !important;
+    color: #FFEAF1 !important;
+}
+body:not(.dark-mode) #sidebar .menu-item.active .menu-icon svg,
+body:not(.dark-mode) #sidebar .menu-item:hover .menu-icon svg {
+    stroke: #FFFFFF !important;
+}
+
+/* Area profil di bagian bawah */
+body:not(.dark-mode) #sidebar .sidebar-profile-area {
+    border-top-color: rgba(255, 255, 255, .28) !important;
+}
+body:not(.dark-mode) #sidebar button.sidebar-profile {
+    color: #FFFFFF !important;
+    background: transparent !important;
+}
+body:not(.dark-mode) #sidebar button.sidebar-profile:hover {
+    background: rgba(255, 255, 255, .14) !important;
+}
+body:not(.dark-mode) #sidebar .profile-info strong {
+    color: #FFFFFF !important;
+}
+body:not(.dark-mode) #sidebar .profile-info small {
+    color: #F8DDE7 !important;
+}
+body:not(.dark-mode) #sidebar .profile-arrow {
+    stroke: #FFFFFF !important;
+}
+body:not(.dark-mode) #sidebar .profile-avatar {
+    background: #E58BA8 !important;
+    color: #FFFFFF !important;
+}
+
+/* Dropdown profil tetap terang agar isi mudah dibaca */
+body:not(.dark-mode) #sidebar .profile-dropdown {
+    background: #FFFCFA !important;
+    border-color: #E8C2D0 !important;
+    box-shadow: 0 8px 25px rgba(75, 30, 48, .20) !important;
+}
+body:not(.dark-mode) #sidebar .profile-dropdown-info strong {
+    color: #59434D !important;
+}
+body:not(.dark-mode) #sidebar .profile-dropdown-info small {
+    color: #9C8790 !important;
+}
+body:not(.dark-mode) #sidebar a.profile-dropdown-item {
+    color: #59434D !important;
+}
+body:not(.dark-mode) #sidebar .profile-dropdown-item:hover {
+    background: #F9EAF0 !important;
+}
+body:not(.dark-mode) #sidebar .profile-dropdown-item.logout-item {
+    color: #C65D72 !important;
+}
+
+
+/* ===== OVERRIDE FINAL: PASTIKAN SIDEBAR PINK ROSE TAMPIL ===== */
+html body #sidebar.sidebar {
+    background: linear-gradient(180deg, #B95378 0%, #A9476D 100%) !important;
+    background-color: #B95378 !important;
+    background-image: linear-gradient(180deg, #B95378 0%, #A9476D 100%) !important;
+}
+html body #sidebar.sidebar .sidebar-brand span {
+    color: #FFFFFF !important;
+}
+html body #sidebar.sidebar .sidebar-label {
+    color: #FBE8EF !important;
+}
+html body #sidebar.sidebar a.menu-item {
+    color: #FFF8FA !important;
+    background: transparent !important;
+}
+html body #sidebar.sidebar a.menu-item:hover {
+    color: #FFFFFF !important;
+    background: rgba(255,255,255,.17) !important;
+}
+html body #sidebar.sidebar a.menu-item.active {
+    color: #FFFFFF !important;
+    background: #E58BA8 !important;
+    font-weight: 700 !important;
+}
+html body #sidebar.sidebar .menu-icon svg,
+html body #sidebar.sidebar .menu-icon i {
+    color: #FFEAF1 !important;
+    stroke: #FFEAF1 !important;
+}
+html body #sidebar.sidebar a.menu-item.active .menu-icon svg,
+html body #sidebar.sidebar a.menu-item:hover .menu-icon svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+html body #sidebar.sidebar .sidebar-profile-area {
+    border-top-color: rgba(255,255,255,.3) !important;
+}
+html body #sidebar.sidebar button.sidebar-profile {
+    color: #FFFFFF !important;
+    background: transparent !important;
+}
+html body #sidebar.sidebar button.sidebar-profile:hover {
+    background: rgba(255,255,255,.15) !important;
+}
+html body #sidebar.sidebar .profile-info strong,
+html body #sidebar.sidebar .profile-arrow {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+html body #sidebar.sidebar .profile-info small {
+    color: #F8DDE7 !important;
+}
+html body #sidebar.sidebar .profile-avatar {
+    background: #E58BA8 !important;
+    color: #FFFFFF !important;
+}
+
+/* Sembunyikan garis scrollbar sidebar, tetapi fungsi scroll tetap aktif */
+#sidebar.sidebar {
+    scrollbar-width: none;       /* Firefox */
+    -ms-overflow-style: none;    /* Internet Explorer dan Edge lama */
+}
+
+#sidebar.sidebar::-webkit-scrollbar {
+    display: none;               /* Chrome, Safari, dan Edge */
+    width: 0;
+    height: 0;
+}
+
+
+/* =========================================
+   COMPACT HEADER - DONUTIFY
+   Mengecilkan area logo dan topbar agar lebih proporsional
+========================================= */
+
+/* Area logo pada sidebar */
+#sidebar .sidebar-brand {
+    height: 58px !important;
+    min-height: 58px !important;
+    margin-bottom: 10px !important;
+    gap: 7px !important;
+}
+
+#sidebar .sidebar-brand img {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
+}
+
+#sidebar .sidebar-brand span {
+    font-size: 15px !important;
+}
+
+/* Header bagian atas halaman */
+html body .topbar {
+    min-height: 56px !important;
+    height: 56px !important;
+    padding: 6px 18px !important;
+    gap: 10px !important;
+}
+
+/* Judul halaman dan teks sambutan */
+html body .topbar-left {
+    gap: 9px !important;
+}
+
+html body .topbar-left h2 {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+}
+
+html body .topbar-left p {
+    margin-top: 2px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+}
+
+/* Tanggal di sisi kanan */
+html body .topbar-date {
+    font-size: 11px !important;
+}
+
+/* Avatar dan informasi admin */
+html body .topbar .user-avatar {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 12px !important;
+}
+
+html body .topbar .user-info {
+    gap: 7px !important;
+}
+
+html body .topbar .user-info strong {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+}
+
+html body .topbar .user-info small {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+}
+
+/* Tombol tema agar seimbang dengan header */
+html body .topbar .theme-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    font-size: 17px !important;
+    border-radius: 9px !important;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 760px) {
+    html body .topbar {
+        min-height: 54px !important;
+        height: 54px !important;
+        padding: 6px 12px !important;
+    }
+
+    #sidebar .sidebar-brand {
+        height: 58px !important;
+        min-height: 58px !important;
+    }
+}
+
+/* FIX AVATAR ADMIN: PASTIKAN BULAT, TIDAK MENJADI OVAL */
+html body .topbar .user-avatar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    flex: 0 0 34px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+/* FIX UKURAN TOMBOL NOTIFIKASI DI TOPBAR */
+html body .topbar .notification-btn,
+html body .topbar .notif-btn,
+html body .topbar .notification-button,
+html body .topbar .notif-button,
+html body .topbar .notification-toggle,
+html body .topbar .btn-notification,
+html body .topbar button:has(.fa-bell),
+html body .topbar button:has(.fa-regular.fa-bell),
+html body .topbar button:has(svg[data-lucide="bell"]),
+html body .topbar button:has(svg.lucide-bell) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    flex: 0 0 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    box-sizing: border-box !important;
+}
+
+html body .topbar .notification-btn i,
+html body .topbar .notif-btn i,
+html body .topbar .notification-button i,
+html body .topbar .notif-button i,
+html body .topbar .notification-toggle i,
+html body .topbar .btn-notification i,
+html body .topbar button:has(.fa-bell) i,
+html body .topbar button:has(.fa-bell) svg,
+html body .topbar button:has(svg[data-lucide="bell"]) svg,
+html body .topbar button:has(svg.lucide-bell) svg {
+    width: 17px !important;
+    height: 17px !important;
+    font-size: 17px !important;
+}
+
+html body .topbar .notification-btn .badge,
+html body .topbar .notif-btn .badge,
+html body .topbar .notification-button .badge,
+html body .topbar .notif-button .badge,
+html body .topbar .notification-toggle .badge,
+html body .topbar .btn-notification .badge,
+html body .topbar button:has(.fa-bell) .badge {
+    min-width: 15px !important;
+    width: 15px !important;
+    height: 15px !important;
+    padding: 0 !important;
+    font-size: 9px !important;
+    line-height: 15px !important;
+    border-radius: 50% !important;
+}
+
+/* FIX FINAL: TOMBOL MODE GELAP HARUS BULAT DI LIGHT & DARK MODE */
+html body .topbar .theme-toggle,
+html body.dark-mode .topbar .theme-toggle,
+html body .topbar button.theme-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    flex: 0 0 34px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body .topbar .theme-toggle i,
+html body .topbar .theme-toggle svg {
+    width: 17px !important;
+    height: 17px !important;
+    font-size: 17px !important;
+}
+
+/* =========================================
+   FINAL HEADER BUTTON STYLE
+   Tombol Mode Gelap & Notifikasi: petak membulat
+   Avatar Admin tetap bulat
+========================================= */
+html body .topbar .theme-toggle,
+html body.dark-mode .topbar .theme-toggle,
+html body .topbar button.theme-toggle,
+html body .topbar .notification-btn,
+html body .topbar .notif-btn,
+html body .topbar .notification-button,
+html body .topbar .notif-button,
+html body .topbar .notification-toggle,
+html body .topbar .btn-notification,
+html body .topbar button:has(.fa-bell),
+html body .topbar button:has(.fa-regular.fa-bell),
+html body .topbar button:has(svg[data-lucide="bell"]),
+html body .topbar button:has(svg.lucide-bell) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    flex: 0 0 34px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 11px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+/* =========================================
+   NOTIFICATION POPUP - LEBIH RINGKAS
+   Mengecilkan panel dan isi daftar notifikasi
+========================================= */
+html body .topbar .notification-dropdown,
+html body .topbar .notif-dropdown,
+html body .topbar .notification-panel,
+html body .topbar .notif-panel,
+html body .topbar #notificationDropdown,
+html body .topbar #notifDropdown,
+html body .notification-dropdown,
+html body .notif-dropdown,
+html body .notification-panel,
+html body .notif-panel,
+html body #notificationDropdown,
+html body #notifDropdown {
+    width: 360px !important;
+    max-width: min(360px, calc(100vw - 24px)) !important;
+    max-height: 430px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html body .notification-dropdown .notification-header,
+html body .notif-dropdown .notification-header,
+html body .notification-panel .notification-header,
+html body .notif-panel .notification-header,
+html body #notificationDropdown .notification-header,
+html body #notifDropdown .notification-header {
+    padding: 12px 16px !important;
+    min-height: 52px !important;
+}
+
+html body .notification-dropdown .notification-list,
+html body .notif-dropdown .notification-list,
+html body .notification-panel .notification-list,
+html body .notif-panel .notification-list,
+html body #notificationDropdown .notification-list,
+html body #notifDropdown .notification-list,
+html body .notification-list {
+    max-height: 310px !important;
+    overflow-y: auto !important;
+}
+
+html body .notification-dropdown .notification-item,
+html body .notif-dropdown .notification-item,
+html body .notification-panel .notification-item,
+html body .notif-panel .notification-item,
+html body #notificationDropdown .notification-item,
+html body #notifDropdown .notification-item,
+html body .notification-item,
+html body .notif-item {
+    min-height: 0 !important;
+    padding: 11px 14px !important;
+    gap: 10px !important;
+}
+
+html body .notification-dropdown .notification-item strong,
+html body .notif-dropdown .notification-item strong,
+html body .notification-panel .notification-item strong,
+html body .notif-panel .notification-item strong,
+html body #notificationDropdown .notification-item strong,
+html body #notifDropdown .notification-item strong,
+html body .notification-item strong,
+html body .notif-item strong {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+
+html body .notification-dropdown .notification-item p,
+html body .notif-dropdown .notification-item p,
+html body .notification-panel .notification-item p,
+html body .notif-panel .notification-item p,
+html body #notificationDropdown .notification-item p,
+html body #notifDropdown .notification-item p,
+html body .notification-item p,
+html body .notif-item p {
+    margin: 4px 0 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+html body .notification-dropdown .notification-item small,
+html body .notif-dropdown .notification-item small,
+html body .notification-panel .notification-item small,
+html body .notif-panel .notification-item small,
+html body #notificationDropdown .notification-item small,
+html body #notifDropdown .notification-item small,
+html body .notification-item small,
+html body .notif-item small {
+    font-size: 10px !important;
+}
+
+html body .notification-dropdown .notification-icon,
+html body .notif-dropdown .notification-icon,
+html body .notification-panel .notification-icon,
+html body .notif-panel .notification-icon,
+html body .notification-icon,
+html body .notif-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex: 0 0 32px !important;
+    border-radius: 9px !important;
+}
+
+html body .notification-dropdown .notification-footer,
+html body .notif-dropdown .notification-footer,
+html body .notification-panel .notification-footer,
+html body .notif-panel .notification-footer,
+html body #notificationDropdown .notification-footer,
+html body #notifDropdown .notification-footer {
+    padding: 9px 12px !important;
+    min-height: 42px !important;
+    font-size: 11px !important;
+}
+
+/* FINAL: panel notifikasi dibuat lebih ringkas */
+html body .notification-dropdown,
+html body .notif-dropdown,
+html body .notification-panel,
+html body .notif-panel,
+html body #notificationDropdown,
+html body #notifDropdown {
+    width: 320px !important;
+    max-width: min(320px, calc(100vw - 20px)) !important;
+    max-height: 380px !important;
+    border-radius: 13px !important;
+}
+
+html body .notification-dropdown .notification-header,
+html body .notif-dropdown .notification-header,
+html body .notification-panel .notification-header,
+html body .notif-panel .notification-header,
+html body #notificationDropdown .notification-header,
+html body #notifDropdown .notification-header {
+    padding: 9px 12px !important;
+    min-height: 44px !important;
+}
+
+html body .notification-dropdown .notification-list,
+html body .notif-dropdown .notification-list,
+html body .notification-panel .notification-list,
+html body .notif-panel .notification-list,
+html body #notificationDropdown .notification-list,
+html body #notifDropdown .notification-list,
+html body .notification-list {
+    max-height: 260px !important;
+}
+
+html body .notification-dropdown .notification-item,
+html body .notif-dropdown .notification-item,
+html body .notification-panel .notification-item,
+html body .notif-panel .notification-item,
+html body #notificationDropdown .notification-item,
+html body #notifDropdown .notification-item,
+html body .notification-item,
+html body .notif-item {
+    padding: 8px 11px !important;
+    gap: 8px !important;
+}
+
+html body .notification-dropdown .notification-item strong,
+html body .notif-dropdown .notification-item strong,
+html body .notification-panel .notification-item strong,
+html body .notif-panel .notification-item strong,
+html body #notificationDropdown .notification-item strong,
+html body #notifDropdown .notification-item strong,
+html body .notification-item strong,
+html body .notif-item strong {
+    font-size: 11px !important;
+}
+
+html body .notification-dropdown .notification-item p,
+html body .notif-dropdown .notification-item p,
+html body .notification-panel .notification-item p,
+html body .notif-panel .notification-item p,
+html body #notificationDropdown .notification-item p,
+html body #notifDropdown .notification-item p,
+html body .notification-item p,
+html body .notif-item p {
+    margin: 3px 0 !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+}
+
+html body .notification-dropdown .notification-item small,
+html body .notif-dropdown .notification-item small,
+html body .notification-panel .notification-item small,
+html body .notif-panel .notification-item small,
+html body #notificationDropdown .notification-item small,
+html body #notifDropdown .notification-item small,
+html body .notification-item small,
+html body .notif-item small {
+    font-size: 9px !important;
+}
+
+html body .notification-dropdown .notification-icon,
+html body .notif-dropdown .notification-icon,
+html body .notification-panel .notification-icon,
+html body .notif-panel .notification-icon,
+html body .notification-icon,
+html body .notif-icon {
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    flex-basis: 27px !important;
+    border-radius: 8px !important;
+}
+
+html body .notification-dropdown .notification-footer,
+html body .notif-dropdown .notification-footer,
+html body .notification-panel .notification-footer,
+html body .notif-panel .notification-footer,
+html body #notificationDropdown .notification-footer,
+html body #notifDropdown .notification-footer {
+    padding: 7px 10px !important;
+    min-height: 36px !important;
+    font-size: 10px !important;
+}
+
+/* FINAL OVERRIDE: tipografi panel notifikasi lebih kecil dan proporsional */
+html body .notification-dropdown,
+html body .notif-dropdown,
+html body .notification-panel,
+html body .notif-panel,
+html body #notificationDropdown,
+html body #notifDropdown {
+    font-size: 10px !important;
+}
+
+html body .notification-dropdown h1,
+html body .notification-dropdown h2,
+html body .notification-dropdown h3,
+html body .notif-dropdown h1,
+html body .notif-dropdown h2,
+html body .notif-dropdown h3,
+html body .notification-panel h1,
+html body .notification-panel h2,
+html body .notification-panel h3,
+html body .notif-panel h1,
+html body .notif-panel h2,
+html body .notif-panel h3,
+html body #notificationDropdown h1,
+html body #notificationDropdown h2,
+html body #notificationDropdown h3,
+html body #notifDropdown h1,
+html body #notifDropdown h2,
+html body #notifDropdown h3 {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+}
+
+html body .notification-dropdown p,
+html body .notification-dropdown span,
+html body .notification-dropdown small,
+html body .notif-dropdown p,
+html body .notif-dropdown span,
+html body .notif-dropdown small,
+html body .notification-panel p,
+html body .notification-panel span,
+html body .notification-panel small,
+html body .notif-panel p,
+html body .notif-panel span,
+html body .notif-panel small,
+html body #notificationDropdown p,
+html body #notificationDropdown span,
+html body #notificationDropdown small,
+html body #notifDropdown p,
+html body #notifDropdown span,
+html body #notifDropdown small {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+}
+
+html body .notification-dropdown button,
+html body .notif-dropdown button,
+html body .notification-panel button,
+html body .notif-panel button,
+html body #notificationDropdown button,
+html body #notifDropdown button {
+    font-size: 10px !important;
+    padding: 6px 9px !important;
+}
+
+/* =====================================================
+   DONUTIFY - POPUP NOTIFIKASI MENGIKUTI TEMA
+   Mode terang tetap putih, mode gelap mengikuti dashboard.
+   Berlaku untuk Admin dan Kasir.
+===================================================== */
+
+/* MODE TERANG */
+html body:not(.dark-mode) .topbar .notification-panel,
+html body:not(.dark-mode) .topbar .notification-dropdown,
+html body:not(.dark-mode) .topbar .notif-dropdown,
+html body:not(.dark-mode) .topbar #notificationDropdown,
+html body:not(.dark-mode) .topbar #notifDropdown {
+    background: #FFFCFA !important;
+    color: #59434D !important;
+    border-color: #EADDE2 !important;
+}
+
+/* MODE GELAP: panel utama */
+html body.dark-mode .topbar .notification-panel,
+html body.dark-mode .topbar .notification-dropdown,
+html body.dark-mode .topbar .notif-dropdown,
+html body.dark-mode .topbar #notificationDropdown,
+html body.dark-mode .topbar #notifDropdown {
+    background: #352D36 !important;
+    background-color: #352D36 !important;
+    color: #F6EAF0 !important;
+    border: 1px solid #51424F !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .38) !important;
+}
+
+/* Header, tombol tandai semua, dan footer */
+html body.dark-mode .topbar .notification-panel-header,
+html body.dark-mode .topbar .notification-mark-all,
+html body.dark-mode .topbar .notification-panel-footer,
+html body.dark-mode .topbar .notification-header,
+html body.dark-mode .topbar .notification-footer {
+    background: #352D36 !important;
+    color: #F6EAF0 !important;
+    border-color: #51424F !important;
+}
+
+html body.dark-mode .topbar .notification-panel-header strong,
+html body.dark-mode .topbar .notification-header strong,
+html body.dark-mode .topbar .notification-panel-footer a,
+html body.dark-mode .topbar .notification-footer a,
+html body.dark-mode .topbar .notification-panel-footer button,
+html body.dark-mode .topbar .notification-footer button {
+    color: #F4DCE6 !important;
+}
+
+html body.dark-mode .topbar .notification-panel-header span,
+html body.dark-mode .topbar .notification-header span,
+html body.dark-mode .topbar .notification-item p,
+html body.dark-mode .topbar .notification-item small,
+html body.dark-mode .topbar .notif-item p,
+html body.dark-mode .topbar .notif-item small {
+    color: #CBBAC5 !important;
+}
+
+/* Baris notifikasi */
+html body.dark-mode .topbar .notification-item,
+html body.dark-mode .topbar .notif-item {
+    background: #352D36 !important;
+    color: #F6EAF0 !important;
+    border-color: #51424F !important;
+}
+
+html body.dark-mode .topbar .notification-item:hover,
+html body.dark-mode .topbar .notif-item:hover {
+    background: #403541 !important;
+}
+
+html body.dark-mode .topbar .notification-item strong,
+html body.dark-mode .topbar .notif-item strong {
+    color: #FFF5F8 !important;
+}
+
+/* Baris belum dibaca tetap punya aksen pink lembut */
+html body.dark-mode .topbar .notification-item.unread,
+html body.dark-mode .topbar .notif-item.unread,
+html body.dark-mode .topbar .notification-item.is-unread,
+html body.dark-mode .topbar .notif-item.is-unread {
+    background: #40313D !important;
+}
+
+/* Tombol tandai semua dibaca */
+html body.dark-mode .topbar .notification-mark-all button,
+html body.dark-mode .topbar .notification-panel button,
+html body.dark-mode .topbar .notification-dropdown button,
+html body.dark-mode .topbar .notif-dropdown button {
+    color: #F8EAF0 !important;
+}
+
+/* Scrollbar popup */
+html body.dark-mode .topbar .notification-list,
+html body.dark-mode .topbar .notification-panel-list {
+    scrollbar-color: #796575 #352D36 !important;
+}
+
+html body.dark-mode .topbar .notification-list::-webkit-scrollbar-track,
+html body.dark-mode .topbar .notification-panel-list::-webkit-scrollbar-track {
+    background: #352D36 !important;
+}
+
+html body.dark-mode .topbar .notification-list::-webkit-scrollbar-thumb,
+html body.dark-mode .topbar .notification-panel-list::-webkit-scrollbar-thumb {
+    background: #796575 !important;
+    border-radius: 10px !important;
+}
+
+/* Ikon login/logout/transaksi tetap memakai warna kategorinya */
+html body.dark-mode .topbar .notification-icon,
+html body.dark-mode .topbar .notif-icon {
+    filter: none !important;
+}

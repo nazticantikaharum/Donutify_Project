@@ -1,0 +1,258 @@
+@import url('../assets/css/admin-repair.css');
+.kasir-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px}.product-card{border:1px solid var(--line);border-radius:15px;padding:10px;background:var(--card);min-width:0}.product-card img{width:100%;height:145px;object-fit:contain;background:#fff1f5;border-radius:11px}.product-card h3{font-size:14px;margin:10px 2px 5px}.product-card p{color:var(--muted);font-size:12px;margin:4px 2px}.product-card strong{display:block;color:#ad5578;margin:8px 2px}.product-card button{width:100%;height:38px;border:0;border-radius:9px;background:#c66f92;color:#fff;font-weight:750}.cart-panel{position:sticky;top:84px}.cart-item{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}.cart-item img{width:48px;height:48px;object-fit:contain;background:#fff1f5;border-radius:9px}.cart-item small{display:block;color:var(--muted);margin-top:3px}.qty{display:flex;align-items:center;gap:7px;margin-top:7px}.qty button{border:1px solid var(--line);background:#f9e9ef;color:#9f4d70;border-radius:7px;width:25px;height:25px}.cart-total{padding:16px 18px;border-top:1px solid var(--line)}.cart-total div{display:flex;justify-content:space-between;margin:9px 0}.cart-total .grand{font-size:20px;font-weight:850;color:#a64e72}.cart-total .btn{width:100%;justify-content:center;margin-top:8px}.filters{display:flex;gap:9px;flex-wrap:wrap;padding:15px 16px}.filters .field{flex:1}.pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:#f8e8ee;color:#a44f71;font-size:11px;font-weight:700}.modal-content{padding:18px}.payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.payment-options label{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;cursor:pointer}.payment-options input{accent-color:#b64e78}.receipt{background:#fff;padding:20px;color:#333;font-family:monospace;max-width:340px;margin:auto}.receipt h3{text-align:center}.receipt .line{border-top:1px dashed #aaa;margin:10px 0}.empty-cart{text-align:center;padding:38px 15px;color:var(--muted)}
+@media(max-width:1050px){.kasir-grid{grid-template-columns:1fr}.cart-panel{position:static}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.product-grid{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.product-card img{height:110px}.top-actions>span:first-child,.user-label{display:none}}
+/* PERKECIL TAMPILAN TRANSAKSI */
+.kasir-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 14px;
+}
+
+.content {
+    padding: 18px 20px 30px;
+}
+
+.product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 12px;
+    padding: 14px;
+}
+
+.product-card {
+    padding: 9px;
+    border-radius: 12px;
+}
+
+.product-card img {
+    height: 110px;
+}
+
+.product-card h3 {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.product-card p {
+    font-size: 11px;
+}
+
+.product-card strong {
+    font-size: 13px;
+    margin: 6px 2px;
+}
+
+.product-card button {
+    height: 34px;
+    font-size: 12px;
+}
+
+.cart-panel {
+    top: 75px;
+}
+
+.cart-item {
+    padding: 10px 14px;
+}
+
+.cart-total {
+    padding: 13px 14px;
+}
+
+.cart-total .grand {
+    font-size: 17px;
+}
+
+@media (max-width: 1050px) {
+    .kasir-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-card img {
+        height: 100px;
+    }
+}
+/* PERKECIL SIDEBAR KASIR */
+.sidebar {
+    width: 235px !important;
+    padding: 18px 12px 14px !important;
+}
+
+.main {
+    margin-left: 235px !important;
+}
+
+.brand {
+    height: 65px !important;
+    padding: 4px 12px !important;
+    gap: 10px !important;
+    font-size: 19px !important;
+    align-items: center !important;
+}
+
+.brand img {
+    width: 42px !important;
+    height: 42px !important;
+}
+
+.nav-group {
+    margin: 12px 0 17px !important;
+}
+
+.nav-label {
+    font-size: 11px !important;
+    margin-bottom: 7px !important;
+}
+
+.nav-link {
+    height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 13px !important;
+    gap: 10px !important;
+}
+
+.nav-link svg {
+    width: 17px !important;
+    height: 17px !important;
+}
+
+.side-user {
+    padding: 12px 6px 0 !important;
+}
+
+.side-user .avatar {
+    width: 34px !important;
+    height: 34px !important;
+}
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 210px !important;
+    }
+
+    .main {
+        margin-left: 210px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100% !important;
+    }
+
+    .main {
+        margin-left: 0 !important;
+    }
+}
+.quick-cash {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0 18px;
+}
+
+.quick-cash button {
+    padding: 11px 5px;
+    border: 1px solid #d9a0b5;
+    border-radius: 9px;
+    background: #fff3f7;
+    color: #a64e72;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.payment-info {
+    text-align: center;
+    padding: 18px;
+}
+
+.payment-info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.payment-info h1 {
+    color: var(--pink);
+    font-size: 30px;
+    margin: 10px 0 18px;
+}
+
+.payment-info p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.qris-image {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    padding: 10px;
+    margin: 15px auto;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+}
+
+.rekening-image {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+/* PERBAIKAN MODAL PEMBAYARAN */
+#paymentModal {
+    padding: 16px;
+    overflow-y: auto;
+    align-items: center;
+}
+
+#paymentModal .modal {
+    display: flex;
+    flex-direction: column;
+    width: min(680px, 100%);
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+#paymentModal .modal h3 {
+    flex-shrink: 0;
+}
+
+#paymentModal .modal-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 20px;
+}
+
+#paymentModal .modal-footer {
+    flex-shrink: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: 14px 18px;
+}
+
+/* Ukuran gambar QRIS dan rekening */
+#paymentModal .qris-image {
+    width: 300px;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+#paymentModal .rekening-image {
+    max-width: 400px;
+    max-height: 180px;
+    object-fit: contain;
+}

@@ -1,0 +1,159 @@
+
+/* =========================================
+   DONUTIFY - RESPONSIVE TRANSAKSI
+========================================= */
+
+/* Laptop kecil */
+@media (max-width: 1100px) {
+    .pos-content {
+        grid-template-columns: minmax(0, 1fr) 320px !important;
+        gap: 16px;
+        padding: 20px !important;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pos-cart {
+        min-height: 520px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    .pos-content {
+        grid-template-columns: 1fr !important;
+        padding: 18px !important;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pos-cart {
+        position: static !important;
+        min-height: 350px;
+    }
+
+    .cart-items {
+        max-height: 350px;
+        overflow-y: auto;
+    }
+}
+
+/* Tablet kecil dan HP */
+@media (max-width: 600px) {
+    .topbar {
+        padding: 10px 12px !important;
+    }
+
+    .topbar-left h2 {
+        font-size: 15px;
+    }
+
+    .topbar-left p {
+        font-size: 10px;
+    }
+
+    .topbar-date {
+        display: none;
+    }
+
+    .pos-content {
+        padding: 14px !important;
+        gap: 18px;
+    }
+
+    .pos-section-heading h3,
+    .cart-heading h3 {
+        font-size: 17px;
+    }
+
+    .pos-search {
+        margin: 14px 0;
+        padding: 12px;
+    }
+
+    .pos-filter {
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .filter-btn {
+        white-space: nowrap;
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+
+    .pos-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .pos-product-image {
+        height: 115px;
+    }
+
+    .pos-product-info {
+        padding: 11px;
+    }
+
+    .pos-product-info h4 {
+        font-size: 12px;
+        min-height: 30px;
+    }
+
+    .pos-product-info strong {
+        font-size: 12px;
+    }
+
+    .pos-cart {
+        padding: 16px;
+        min-height: 320px;
+    }
+
+    .cart-empty {
+        padding: 40px 10px;
+    }
+
+    .payment-modal {
+        padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 380px) {
+    .pos-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-product-image {
+        height: 150px;
+    }
+
+    .topbar .user-info {
+        gap: 5px;
+    }
+
+    .payment-method {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-box {
+        padding: 18px;
+    }
+}
+
+/* Mode cetak nota */
+@media print {
+    .sidebar,
+    .topbar,
+    .pos-content,
+    .payment-overlay {
+        display: none !important;
+    }
+}

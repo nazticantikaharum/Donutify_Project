@@ -1,0 +1,568 @@
+
+/* =========================================
+   DONUTIFY KASIR - SHARED HEADER
+   Desain disamakan dengan Header Admin
+========================================= */
+
+/* TOPBAR */
+.kasir-shared-topbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100%;
+    min-height: 84px;
+    box-sizing: border-box;
+    padding: 12px 26px !important;
+    background: #fffdfc;
+    border-bottom: 1px solid #f0e5e5;
+    gap: 16px;
+}
+
+/* BAGIAN KIRI */
+.kasir-shared-topbar-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    min-width: 0;
+}
+
+.kasir-shared-topbar-left h2 {
+    margin: 0 !important;
+    color: #57444a;
+    font-size: 23px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.kasir-shared-topbar-left p {
+    margin: 2px 0 0 !important;
+    color: #a18e91;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* TOMBOL MENU */
+.kasir-shared-topbar .menu-toggle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: #f9e8ed;
+    color: #a65e76;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.kasir-shared-topbar .menu-toggle svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* BAGIAN KANAN */
+.kasir-shared-topbar-right {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    margin-left: auto !important;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+/* TANGGAL */
+.kasir-shared-topbar .topbar-date {
+    color: #96858b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-right: 2px;
+}
+
+/* =========================================
+   TOMBOL TEMA DAN NOTIFIKASI
+========================================= */
+
+.kasir-shared-topbar .theme-toggle,
+.kasir-shared-topbar .notification-button {
+    position: relative !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    flex: 0 0 36px !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    border: 1px solid #c96f91 !important;
+    border-radius: 10px !important;
+    background: #c96f91 !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    line-height: 1 !important;
+    box-shadow: 0 3px 9px rgba(132, 59, 89, .16);
+    transition: background .2s ease, transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.kasir-shared-topbar .theme-toggle:hover,
+.kasir-shared-topbar .notification-button:hover {
+    background: #ad5275 !important;
+    border-color: #ad5275 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(132, 59, 89, .16);
+}
+
+.kasir-shared-topbar .theme-toggle:focus-visible,
+.kasir-shared-topbar .notification-button:focus-visible {
+    outline: 3px solid rgba(201, 105, 140, .28);
+    outline-offset: 2px;
+}
+
+/* IKON SVG */
+.kasir-shared-topbar .theme-toggle svg,
+.kasir-shared-topbar .notification-button svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   BADGE NOTIFIKASI
+   WARNA SAMA DENGAN ADMIN
+========================================= */
+
+.kasir-shared-topbar .notification-wrapper {
+    position: relative !important;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.kasir-shared-topbar .notification-badge {
+    position: absolute !important;
+    top: -4px !important;
+    right: -4px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+    background: #c94f78 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 20px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 5px rgba(132, 59, 89, .22) !important;
+}
+
+/* =========================================
+   PROFIL KASIR
+========================================= */
+
+.kasir-shared-user-info {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    margin-left: 2px;
+    flex-shrink: 0 !important;
+    min-width: 0;
+}
+
+.kasir-shared-user-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    flex: 0 0 36px !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: #c96f91 !important;
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+.kasir-shared-user-text {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    min-width: 0;
+}
+
+.kasir-shared-user-text strong {
+    display: block !important;
+    margin: 0 !important;
+    color: #57444a;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap;
+}
+
+.kasir-shared-user-text small {
+    display: block !important;
+    margin: 0 !important;
+    color: #a18e91;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap;
+}
+
+/* =========================================
+   DROPDOWN NOTIFIKASI
+========================================= */
+
+.kasir-shared-topbar .notification-panel {
+    display: none;
+    position: absolute;
+    top: 48px;
+    right: 0;
+    width: 370px;
+    max-width: calc(100vw - 30px);
+    background: #fffdfc;
+    border: 1px solid #f0e1e6;
+    border-radius: 15px;
+    box-shadow: 0 12px 32px rgba(80, 50, 60, .16);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.kasir-shared-topbar .notification-panel.show {
+    display: block !important;
+}
+
+.kasir-shared-topbar .notification-panel-header {
+    padding: 17px 18px;
+    border-bottom: 1px solid #f1e9e8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kasir-shared-topbar .notification-panel-header strong {
+    color: #57444a;
+    font-size: 15px;
+}
+
+.kasir-shared-topbar .notification-panel-header span {
+    color: #a65e76;
+    font-size: 11px;
+}
+
+.kasir-shared-topbar .notification-mark-all-form {
+    display: flex;
+    justify-content: flex-end;
+    padding: 9px 14px;
+    border-bottom: 1px solid #f1e9e8;
+    background: #fffdfc;
+}
+
+.kasir-shared-topbar .notification-mark-all {
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 11px;
+    background: #f3d5e0;
+    color: #843b59;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kasir-shared-topbar .notification-mark-all:hover {
+    background: #e9b8ca;
+}
+
+.kasir-shared-topbar .notification-mark-all:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+.kasir-shared-topbar .notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.kasir-shared-topbar .notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    text-decoration: none;
+    border-bottom: 1px solid #f5eeee;
+    transition: background .2s ease;
+}
+
+.kasir-shared-topbar .notification-item:hover {
+    background: #fff8fa;
+}
+
+.kasir-shared-topbar .notification-item.unread {
+    background: #fff9fb;
+}
+
+.kasir-shared-topbar .notification-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    border-radius: 10px;
+    background: #f9e8ed;
+    color: #a65e76;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.kasir-shared-topbar .notification-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.kasir-shared-topbar .notification-item-content strong {
+    display: block;
+    color: #57444a;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.kasir-shared-topbar .notification-item-content p {
+    color: #8d7a80;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0 0 7px;
+}
+
+.kasir-shared-topbar .notification-item-content small {
+    color: #ad999f;
+    font-size: 10px;
+}
+
+.kasir-shared-topbar .notification-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d997ae;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.kasir-shared-topbar .notification-read-check {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #e7f5ec;
+    color: #3b9560;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.kasir-shared-topbar .notification-empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: #a18e91;
+    font-size: 12px;
+}
+
+.kasir-shared-topbar .notification-empty span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.kasir-shared-topbar .notification-panel-footer {
+    padding: 13px;
+    text-align: center;
+    border-top: 1px solid #f1e9e8;
+}
+
+.kasir-shared-topbar .notification-panel-footer a {
+    color: #a65e76;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kasir-shared-topbar .notification-panel-footer a:hover {
+    color: #754354;
+}
+
+
+/* Warna kategori ikon dropdown notifikasi kasir */
+.kasir-shared-topbar .notification-icon.type-produk { background: #f0e8ff; color: #8052c7; }
+.kasir-shared-topbar .notification-icon.type-stok { background: #fff1d9; color: #c58122; }
+.kasir-shared-topbar .notification-icon.type-transaksi { background: #e4f0ff; color: #3978c8; }
+.kasir-shared-topbar .notification-icon.type-pembayaran { background: #e2f5e9; color: #32945a; }
+.kasir-shared-topbar .notification-icon svg { width: 19px; height: 19px; stroke-width: 1.9; }
+[data-theme="dark"] .kasir-shared-topbar .notification-icon.type-produk,
+body.dark-mode .kasir-shared-topbar .notification-icon.type-produk { background: #49375f; color: #c9a9ff; }
+[data-theme="dark"] .kasir-shared-topbar .notification-icon.type-stok,
+body.dark-mode .kasir-shared-topbar .notification-icon.type-stok { background: #59452e; color: #f0bd72; }
+[data-theme="dark"] .kasir-shared-topbar .notification-icon.type-transaksi,
+body.dark-mode .kasir-shared-topbar .notification-icon.type-transaksi { background: #304a68; color: #9dc8ff; }
+[data-theme="dark"] .kasir-shared-topbar .notification-icon.type-pembayaran,
+body.dark-mode .kasir-shared-topbar .notification-icon.type-pembayaran { background: #294638; color: #91d4a7; }
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] .kasir-shared-topbar,
+body.dark-mode .kasir-shared-topbar {
+    background: #30252b;
+    border-bottom-color: #57404a;
+}
+
+[data-theme="dark"] .kasir-shared-topbar-left h2,
+body.dark-mode .kasir-shared-topbar-left h2,
+[data-theme="dark"] .kasir-shared-user-text strong,
+body.dark-mode .kasir-shared-user-text strong {
+    color: #f2dce4;
+}
+
+[data-theme="dark"] .kasir-shared-topbar-left p,
+body.dark-mode .kasir-shared-topbar-left p,
+[data-theme="dark"] .kasir-shared-topbar .topbar-date,
+body.dark-mode .kasir-shared-topbar .topbar-date,
+[data-theme="dark"] .kasir-shared-user-text small,
+body.dark-mode .kasir-shared-user-text small {
+    color: #c7aeb8;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-panel,
+body.dark-mode .kasir-shared-topbar .notification-panel {
+    background: #30252b;
+    border-color: #57404a;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-panel-header,
+body.dark-mode .kasir-shared-topbar .notification-panel-header,
+[data-theme="dark"] .kasir-shared-topbar .notification-panel-footer,
+body.dark-mode .kasir-shared-topbar .notification-panel-footer {
+    border-color: #57404a;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-panel-header strong,
+body.dark-mode .kasir-shared-topbar .notification-panel-header strong,
+[data-theme="dark"] .kasir-shared-topbar .notification-item-content strong,
+body.dark-mode .kasir-shared-topbar .notification-item-content strong {
+    color: #f2dce4;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-item,
+body.dark-mode .kasir-shared-topbar .notification-item {
+    border-color: #57404a;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-item:hover,
+body.dark-mode .kasir-shared-topbar .notification-item:hover,
+[data-theme="dark"] .kasir-shared-topbar .notification-item.unread,
+body.dark-mode .kasir-shared-topbar .notification-item.unread {
+    background: #3b2c34;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-item-content p,
+body.dark-mode .kasir-shared-topbar .notification-item-content p,
+[data-theme="dark"] .kasir-shared-topbar .notification-item-content small,
+body.dark-mode .kasir-shared-topbar .notification-item-content small {
+    color: #c7aeb8;
+}
+
+[data-theme="dark"] .kasir-shared-topbar .notification-empty,
+body.dark-mode .kasir-shared-topbar .notification-empty {
+    color: #c7aeb8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .kasir-shared-topbar {
+        padding: 12px 16px !important;
+        gap: 8px;
+    }
+
+    .kasir-shared-topbar-left h2 {
+        font-size: 19px;
+    }
+
+    .kasir-shared-topbar-left p {
+        font-size: 11px;
+    }
+
+    .kasir-shared-topbar-right {
+        gap: 8px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .kasir-shared-topbar {
+        min-height: 72px;
+    }
+
+    .kasir-shared-topbar .topbar-date {
+        display: none;
+    }
+
+    .kasir-shared-topbar-left {
+        gap: 8px !important;
+    }
+
+    .kasir-shared-topbar-left h2 {
+        font-size: 16px;
+    }
+
+    .kasir-shared-topbar-left p {
+        font-size: 10px;
+    }
+
+    .kasir-shared-topbar-right {
+        gap: 7px !important;
+    }
+
+    .kasir-shared-user-info {
+        gap: 6px !important;
+    }
+
+    .kasir-shared-user-text strong {
+        font-size: 11px !important;
+    }
+
+    .kasir-shared-user-text small {
+        font-size: 9px !important;
+    }
+
+    .kasir-shared-topbar .notification-panel {
+        position: fixed;
+        top: 75px;
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+}

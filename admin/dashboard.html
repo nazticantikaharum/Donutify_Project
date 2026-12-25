@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Admin - Donutify</title>
+
+    <link rel="stylesheet" href="../assets/css/admin-repair.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="shared.js"></script>
+
+    <style>
+        /* FILTER PERIODE */
+        .dashboard-filter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .filter-select,
+        .date-input {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+        }
+
+        .filter-select {
+            min-width: 175px;
+        }
+
+        .filter-select svg,
+        .date-input svg {
+            width: 17px;
+            color: var(--pink);
+        }
+
+        .filter-select select {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .custom-date-fields {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .date-input input {
+            width: 145px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .date-separator {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .filter-apply {
+            height: 44px;
+            padding: 0 19px;
+            border: none;
+            border-radius: 11px;
+            background: var(--pink);
+            color: white;
+            font-weight: 700;
+        }
+
+        .filter-apply:hover {
+            background: #9f3f68;
+        }
+
+        .filter-range-badge {
+            padding: 8px 13px;
+            border-radius: 30px;
+            background: #e8f5ed;
+            color: #39845a;
+            font-size: 11px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        /* TABEL RESTOCK TANPA SCROLL */
+        .restock-panel .table-wrap {
+            overflow-x: hidden;
+            padding: 0 12px 14px;
+        }
+
+        .restock-panel table {
+            width: 100%;
+            min-width: 0;
+            table-layout: fixed;
+        }
+
+        .restock-panel th,
+        .restock-panel td {
+            padding: 12px 8px;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .restock-panel th:first-child,
+        .restock-panel td:first-child {
+            width: 48%;
+        }
+
+        .restock-panel th:nth-child(2),
+        .restock-panel td:nth-child(2) {
+            width: 16%;
+            text-align: center;
+        }
+
+        .restock-panel th:nth-child(3),
+        .restock-panel td:nth-child(3) {
+            width: 21%;
+            text-align: center;
+        }
+
+        .restock-panel th:nth-child(4),
+        .restock-panel td:nth-child(4) {
+            width: 15%;
+            text-align: center;
+        }
+
+        .restock-panel .prod-cell {
+            min-width: 0;
+            gap: 7px;
+        }
+
+        .restock-panel .prod-thumb {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+        }
+
+        .restock-panel .prod-cell b {
+            font-size: 11px;
+        }
+
+        @media(max-width:700px) {
+            .dashboard-filter {
+                align-items: stretch;
+            }
+
+            .filter-select,
+            .custom-date-fields {
+                width: 100%;
+            }
+
+            .custom-date-fields {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .date-input {
+                width: 100%;
+            }
+
+            .date-input input {
+                flex: 1;
+                width: 100%;
+            }
+
+            .date-separator {
+                display: none;
+            }
+
+            .filter-apply {
+                width: 100%;
+            }
+
+            .filter-range-badge {
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+renderShell('dashboard', 'Dashboard');
+
+const allProducts = getProducts();
+const allTransactions = getTransactions();
+
+const rupiahFormat = n =>
+    'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+const dateFormat = d => {
+    const x = new Date(d);
+    return x.toLocaleDateString('id-ID');
+};
+
+const dateInputFormat = d => {
+    const x = new Date(d);
+    const year = x.getFullYear();
+    const month = String(x.getMonth() + 1).padStart(2, '0');
+    const day = String(x.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+};
+
+const startOfDay = d => {
+    const x = new Date(d);
+    x.setHours(0, 0, 0, 0);
+    return x;
+};
+
+const endOfDay = d => {
+    const x = new Date(d);
+    x.setHours(23, 59, 59, 999);
+    return x;
+};
+
+let selectedStart = new Date();
+let selectedEnd = new Date();
+
+function getRangeLabel(start, end) {
+    return `${dateFormat(start)} – ${dateFormat(end)}`;
+}
+
+function getTransactionsByRange() {
+    return allTransactions.filter(t => {
+        const date = new Date(t.date);
+        return date >= startOfDay(selectedStart) &&
+               date <= endOfDay(selectedEnd);
+    });
+}
+
+function getTopProducts(transactions) {
+    const result = {};
+
+    transactions.forEach(t => {
+        (t.items || []).forEach(item => {
+            const name = item.name;
+            if (!result[name]) {
+                result[name] = {
+                    name,
+                    qty: 0,
+                    total: 0,
+                    image: item.image || ''
+                };
+            }
+
+            result[name].qty += Number(item.qty || 0);
+            result[name].total +=
+                Number(item.qty || 0) * Number(item.price || 0);
+        });
+    });
+
+    return Object.values(result)
+        .sort((a, b) => b.qty - a.qty)
+        .slice(0, 5);
+}
+
+function renderDashboard() {
+    const transactions = getTransactionsByRange();
+
+    const revenue = transactions.reduce(
+        (sum, t) => sum + Number(t.total || 0), 0
+    );
+
+    const lowProducts = allProducts.filter(
+        p => Number(p.stock) <= Number(p.minStock)
+    );
+
+    const totalUnits = allProducts.reduce(
+        (sum, p) => sum + Number(p.stock || 0), 0
+    );
+
+    const topProducts = getTopProducts(transactions);
+
+    const dailyData = {};
+
+    transactions.forEach(t => {
+        const key = dateInputFormat(t.date);
+        dailyData[key] = (dailyData[key] || 0) + Number(t.total || 0);
+    });
+
+    const chartDates = [];
+    const cursor = new Date(selectedStart);
+    const finalDate = new Date(selectedEnd);
+
+    while (cursor <= finalDate && chartDates.length < 31) {
+        chartDates.push(new Date(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+    }
+
+    const chartValues = chartDates.map(d =>
+        dailyData[dateInputFormat(d)] || 0
+    );
+
+    const maxValue = Math.max(...chartValues, 1);
+
+    const points = chartValues.map((value, i) => {
+        const x = chartDates.length === 1
+            ? 350
+            : 55 + i * (590 / (chartDates.length - 1));
+
+        const y = 175 - (value / maxValue * 125);
+
+        return [x, y];
+    });
+
+    const path = points.map((p, i) =>
+        (i === 0 ? 'M' : 'L') + p.join(' ')
+    ).join(' ');
+
+    document.getElementById('rangeLabel').textContent =
+        getRangeLabel(selectedStart, selectedEnd);
+
+    document.getElementById('dashboardStats').innerHTML = `
+        <div class="stat">
+            <span class="stat-icon"><i data-lucide="package"></i></span>
+            <div>
+                <strong>${allProducts.filter(p => p.active).length}</strong>
+                <span>Total Produk Aktif</span>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon"><i data-lucide="shopping-cart"></i></span>
+            <div>
+                <strong>${transactions.length}</strong>
+                <span>Transaksi Berhasil</span>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon"><i data-lucide="wallet"></i></span>
+            <div>
+                <strong>${rupiahFormat(revenue)}</strong>
+                <span>Total Pendapatan</span>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon"><i data-lucide="package-x"></i></span>
+            <div>
+                <strong>${lowProducts.length}</strong>
+                <span>Stok Menipis / Habis</span>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('chartTotal').textContent =
+        rupiahFormat(revenue);
+
+    document.getElementById('chartPeriod').textContent =
+        chartDates.length + ' Hari';
+
+    document.getElementById('salesChart').innerHTML = `
+        ${[50, 90, 130, 175].map(y => `
+            <line x1="45" y1="${y}" x2="665" y2="${y}"
+                stroke="#eee5e9" stroke-dasharray="4 4"/>
+        `).join('')}
+
+        ${points.length ? `
+            <path d="${path} L${points[points.length - 1][0]} 175
+                L${points[0][0]} 175 Z"
+                fill="#d47c9c" opacity=".12"/>
+
+            <path d="${path}" fill="none" stroke="#c56b8d"
+                stroke-width="4" stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            ${points.map((p, i) => `
+                <circle cx="${p[0]}" cy="${p[1]}" r="5"
+                    fill="white" stroke="#bd6688" stroke-width="3"/>
+                <text x="${p[0]}" y="205" font-size="10"
+                    text-anchor="middle" fill="#968992">
+                    ${dateFormat(chartDates[i]).slice(0, 6)}
+                </text>
+            `).join('')}
+        ` : `
+            <text x="350" y="110" text-anchor="middle"
+                fill="#968992" font-size="13">
+                Belum ada transaksi pada periode ini
+            </text>
+        `}
+    `;
+
+    document.getElementById('topProducts').innerHTML =
+        topProducts.length
+        ? topProducts.map((x, i) => `
+            <div class="product-rank">
+                <span class="rank">${i + 1}</span>
+                <img class="prod-thumb"
+                    src="${productImg(x.image)}"
+                    alt="${esc(x.name)}">
+                <div class="rank-name">
+                    <b>${esc(x.name)}</b>
+                    <small>${x.qty} item terjual</small>
+                </div>
+                <strong>${rupiahFormat(x.total)}</strong>
+            </div>
+        `).join('')
+        : '<div class="empty">Belum ada produk terjual pada periode ini.</div>';
+
+    document.getElementById('restockCount').textContent =
+        lowProducts.length + ' Produk';
+
+    document.getElementById('restockRows').innerHTML =
+        lowProducts.length
+        ? lowProducts.map(x => `
+            <tr>
+                <td>
+                    <div class="prod-cell">
+                        <img class="prod-thumb"
+                            src="${productImg(x.image)}"
+                            alt="${esc(x.name)}">
+                        <b>${esc(x.name)}</b>
+                    </div>
+                </td>
+                <td>${x.stock}</td>
+                <td>${x.minStock}</td>
+                <td><span class="badge warn">Restock</span></td>
+            </tr>
+        `).join('')
+        : '<tr><td colspan="4" class="empty">Tidak ada produk yang perlu direstock.</td></tr>';
+
+    document.getElementById('transactionRows').innerHTML =
+        transactions.length
+        ? transactions.slice().reverse().map(t => `
+            <tr>
+                <td><b>${esc(t.invoice)}</b></td>
+                <td>${new Date(t.date).toLocaleString('id-ID')}</td>
+                <td>${esc(t.cashier)}</td>
+                <td>${rupiahFormat(t.total)}</td>
+                <td><span class="badge">${esc(t.status)}</span></td>
+            </tr>
+        `).join('')
+        : '<tr><td colspan="5" class="empty">Tidak ada transaksi pada periode ini.</td></tr>';
+
+    lucide.createIcons();
+}
+
+document.getElementById('page').innerHTML = `
+    <div class="page-heading">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Ringkasan aktivitas penjualan Donutify.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-filter">
+        <div class="filter-select">
+            <i data-lucide="calendar-days"></i>
+            <select id="periodFilter">
+                <option value="today">Hari Ini</option>
+                <option value="7" selected>7 Hari Terakhir</option>
+                <option value="30">30 Hari Terakhir</option>
+                <option value="month">Bulan Ini</option>
+                <option value="custom">Rentang Tanggal</option>
+            </select>
+        </div>
+
+        <div id="customDateFields" class="custom-date-fields"
+             style="display:none">
+            <div class="date-input">
+                <i data-lucide="calendar"></i>
+                <input type="date" id="startDate">
+            </div>
+
+            <span class="date-separator">sampai</span>
+
+            <div class="date-input">
+                <i data-lucide="calendar"></i>
+                <input type="date" id="endDate">
+            </div>
+
+            <button class="filter-apply" id="applyDate">
+                Terapkan
+            </button>
+        </div>
+
+        <span class="filter-range-badge" id="rangeLabel"></span>
+    </div>
+
+    <div class="notice">
+        <b>Selamat Datang, Admin!</b><br>
+        <span>Senang melihat Anda kembali. Pantau penjualan dan kelola aktivitas Donutify dengan mudah.</span>
+    </div>
+
+    <div class="stats" id="dashboardStats"></div>
+
+    <div class="split">
+        <section class="panel restock-panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Tren Penjualan</h2>
+                    <p>Pergerakan pendapatan berdasarkan periode yang dipilih.</p>
+                </div>
+                <span class="badge" id="chartPeriod">7 Hari</span>
+            </div>
+
+            <div class="chart-area">
+                <div class="notice">
+                    Total pendapatan periode ini
+                    <b id="chartTotal" style="float:right"></b>
+                </div>
+                <svg class="chart-svg" viewBox="0 0 700 230"
+                    id="salesChart"></svg>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Produk Terlaris</h2>
+                    <p>Produk paling banyak terjual pada periode ini.</p>
+                </div>
+                <span class="badge">Top 5</span>
+            </div>
+            <div id="topProducts"></div>
+        </section>
+    </div>
+
+    <div class="split" style="margin-top:16px">
+        <section class="panel restock-panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Produk yang Perlu Di-Restock</h2>
+                    <p>Produk dengan stok di bawah batas minimum.</p>
+                </div>
+                <span class="badge warn" id="restockCount">0 Produk</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Stok</th>
+                            <th>Batas Minimum</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="restockRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <div>
+                    <h2>Transaksi Terbaru</h2>
+                    <p>Transaksi berhasil pada periode yang dipilih.</p>
+                </div>
+                <a class="btn soft" href="laporan.html">Lihat laporan</a>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No. Invoice</th>
+                            <th>Tanggal</th>
+                            <th>Nama Kasir</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+`;
+
+function applyPeriod(value) {
+    const now = new Date();
+    selectedEnd = endOfDay(now);
+
+    if (value === 'today') {
+        selectedStart = startOfDay(now);
+    } else if (value === '7') {
+        selectedStart = startOfDay(now);
+        selectedStart.setDate(selectedStart.getDate() - 6);
+    } else if (value === '30') {
+        selectedStart = startOfDay(now);
+        selectedStart.setDate(selectedStart.getDate() - 29);
+    } else if (value === 'month') {
+        selectedStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    }
+
+    renderDashboard();
+}
+
+document.getElementById('periodFilter').addEventListener('change', e => {
+    const value = e.target.value;
+    const fields = document.getElementById('customDateFields');
+
+    if (value === 'custom') {
+        fields.style.display = 'flex';
+
+        document.getElementById('startDate').value =
+            dateInputFormat(selectedStart);
+
+        document.getElementById('endDate').value =
+            dateInputFormat(selectedEnd);
+
+        return;
+    }
+
+    fields.style.display = 'none';
+    applyPeriod(value);
+});
+
+document.getElementById('applyDate').addEventListener('click', () => {
+    const start = document.getElementById('startDate').value;
+    const end = document.getElementById('endDate').value;
+
+    if (!start || !end) {
+        alert('Silakan pilih tanggal awal dan tanggal akhir.');
+        return;
+    }
+
+    if (start > end) {
+        alert('Tanggal awal tidak boleh melebihi tanggal akhir.');
+        return;
+    }
+
+    selectedStart = startOfDay(new Date(start + 'T00:00:00'));
+    selectedEnd = endOfDay(new Date(end + 'T00:00:00'));
+
+    renderDashboard();
+});
+
+applyPeriod('7');
+</script>
+</body>
+</html>

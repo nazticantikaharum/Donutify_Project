@@ -1,0 +1,814 @@
+/* =====================================================
+   DONUTIFY - LAPORAN PENJUALAN
+   CSS dirapikan: satu aturan utama untuk setiap komponen.
+   ===================================================== */
+.report-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 20px}
+.report-heading h2{margin:0 0 6px;color:#493b41;font-size:25px}
+.report-heading p{margin:0;color:#9b8c91;font-size:13px}
+.report-actions{display:flex;gap:9px;flex-wrap:wrap}
+.report-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border:0;border-radius:10px;cursor:pointer;text-decoration:none;font:inherit;font-size:13px;font-weight:700;transition:.2s}
+.report-btn:hover{transform:translateY(-1px)}
+.report-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.report-btn-primary{background:#b64e78;color:#fff;box-shadow:0 5px 13px rgba(182,78,120,.2)}
+.report-btn-primary:hover{background:#9f3f67}
+.report-btn-light{background:#f7e6ed;color:#873e5b;border:1px solid #edcfdb}
+.report-btn-light:hover{background:#f0d7e1}
+.report-panel,.report-summary-card{background:#fff;border:1px solid #eee4e7;border-radius:17px;box-shadow:0 5px 18px rgba(80,45,55,.035)}
+.report-panel{padding:19px 20px;margin-bottom:18px;min-width:0}
+.report-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;min-width:0}
+.report-panel h3{margin:0;color:#51434a;font-size:16px}
+.report-muted{color:#a19499;font-size:12px;margin-top:5px;line-height:1.45}
+.report-period-pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#f6dce6;color:#8f4564;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:750;white-space:nowrap}
+.report-filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:13px}
+.report-filter-grid.is-range{grid-template-columns:repeat(6,minmax(0,1fr))}
+.report-filter-grid .report-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.report-field[hidden]{display:none!important}
+.report-field label{font-size:12px;font-weight:700;color:#754057}
+.report-field input,.report-field select{width:100%;min-width:0;box-sizing:border-box;min-height:42px;padding:10px 11px;border:1px solid #dfc2ce;border-radius:10px;background:#fff;color:#513743;font:inherit;font-size:13px;transition:background .2s,border-color .2s,box-shadow .2s}
+.report-field input:focus,.report-field select:focus{outline:none;background:#fff;border-color:#c86b91;box-shadow:0 0 0 3px rgba(182,78,120,.13)}
+.report-filter-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:3px}
+.report-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:19px}
+.report-summary-card{position:relative;overflow:hidden;min-height:122px;padding:18px 19px;display:flex;flex-direction:column;justify-content:center;transition:transform .2s,box-shadow .2s}
+.report-summary-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(120,55,82,.1)}
+.report-summary-card:after{content:"";position:absolute;width:90px;height:90px;right:-28px;bottom:-48px;border-radius:50%;background:#f7c9da;opacity:.65}
+.report-summary-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.report-icon{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#fbdce7;color:#a93265;display:grid;place-items:center;font-size:22px}
+.report-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.report-summary-card .label{color:#92294f;font-size:12px;font-weight:700;margin-bottom:6px}
+.report-summary-card .value{color:#92294f;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.report-period{color:#a45b78;font-size:11px;font-weight:600;margin-top:12px}
+.report-summary-card:nth-child(2){background:linear-gradient(135deg,#fff8f1,#fff0e5);border-color:#f4d2b9}
+.report-summary-card:nth-child(2):after{background:#ffdfc8}
+.report-summary-card:nth-child(2) .report-icon{background:#ffe6d5;color:#c56b2d}
+.report-summary-card:nth-child(2) .label,.report-summary-card:nth-child(2) .value{color:#98501f}
+.report-summary-card:nth-child(2) .report-period{color:#ae754e}
+.report-summary-card:nth-child(3){background:linear-gradient(135deg,#fbf7ff,#f4edff);border-color:#ddc9f1}
+.report-summary-card:nth-child(3):after{background:#e3d2f8}
+.report-summary-card:nth-child(3) .report-icon{background:#eadcf9;color:#8052a9}
+.report-summary-card:nth-child(3) .label,.report-summary-card:nth-child(3) .value{color:#67408d}
+.report-summary-card:nth-child(3) .report-period{color:#8c70a7}
+.report-content-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);grid-template-rows:auto auto;gap:18px;align-items:stretch;margin-bottom:18px}
+.report-content-grid>.report-panel{min-width:0;margin:0}
+.report-content-grid>.report-panel:first-child{grid-column:1;grid-row:1}
+.report-content-grid>.report-panel:nth-child(2){grid-column:2;grid-row:1}
+.report-content-grid>.report-best-sellers{grid-column:1;grid-row:2}
+.report-content-grid>.report-category-sales{grid-column:2;grid-row:2}
+.report-line-chart{width:100%;height:300px;margin:0;padding:0;overflow:hidden}
+.report-line-chart svg{display:block;width:100%;height:300px;min-width:0;overflow:hidden}
+.report-line-axis{font-size:11px;fill:#786970;text-anchor:end}
+.report-line-grid{stroke:#f0e7ea;stroke-width:1;stroke-dasharray:4 5}
+.report-line-area{fill:url(#lineArea);opacity:0;animation:donutifyAreaReveal 1s ease .2s forwards}
+.report-line-path{fill:none;stroke:#ce7f9c;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:donutifyLineDraw 1.5s ease forwards}
+.report-line-dot{fill:#fff;stroke:#c87595;stroke-width:2.8;opacity:0;transform-box:fill-box;transform-origin:center;animation:donutifyDotPop .35s ease-out forwards}
+.report-line-label{font-size:10px;fill:#95858c;text-anchor:middle}
+.report-line-value-bg{fill:#fbe7ef;stroke:#f3c8d8;stroke-width:.7}
+.report-line-value{font-size:10px;fill:#a66a82;text-anchor:middle;font-weight:800}
+@keyframes donutifyLineDraw{to{stroke-dashoffset:0}}
+@keyframes donutifyAreaReveal{to{opacity:1}}
+@keyframes donutifyDotPop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.report-chart-info{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;margin-top:12px;padding:11px 13px;border:1px solid #f3dce5;border-radius:12px;background:linear-gradient(100deg,#fff1f6,#fbedf3);color:#705560;font-size:11px;line-height:1.5}
+.report-chart-info-icon{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;color:#b64e78}
+.report-chart-info-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.report-donut-layout{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:0;padding:18px 0 10px}
+.report-donut{position:relative;width:224px;height:224px;flex:0 0 224px;border-radius:50%;display:grid;place-items:center;background:#f5edf0}
+.report-donut:before{content:"";position:absolute;inset:31px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px #f3e9ed}
+.report-donut-center{position:relative;z-index:1;text-align:center}
+.report-donut-center strong{display:block;color:#51434a;font-size:21px}
+.report-donut-center span{display:block;color:#a19499;font-size:12px;margin-top:4px}
+.report-donut-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;min-width:0;flex:0 0 auto;justify-items:center;align-items:start}
+.report-legend-item{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:7px;row-gap:3px;text-align:center;min-width:0}
+.report-legend-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;margin-top:0}
+.report-legend-name{font-size:12px;font-weight:750;color:#66515b;text-align:center}
+.report-legend-meta{flex:0 0 100%;font-size:11px;color:#a19499;margin-top:0;line-height:1.4;text-align:center}
+.report-product-rank{display:grid;grid-template-columns:30px 46px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1eaec}
+.report-product-rank:last-child{border-bottom:0}
+.report-product-photo,.report-product-placeholder{width:46px;height:46px;object-fit:cover;border:1px solid #f0e2e7;border-radius:11px;background:#fff7fa;box-sizing:border-box}
+.report-product-placeholder{display:grid;place-items:center;color:#bd7891;font-size:20px}
+.report-rank-number{width:29px;height:29px;border-radius:9px;background:#faedf2;color:#a96983;display:grid;place-items:center;font-weight:800;font-size:12px}
+.report-product-name{font-weight:750;color:#55464d;font-size:12px;line-height:1.3}
+.report-product-sub{font-size:10px;color:#a19499;margin-top:4px}
+.report-product-total{font-weight:750;color:#a96983;font-size:11px;white-space:nowrap}
+.report-category-row{padding:11px 0;border-bottom:1px solid #f1eaec}
+.report-category-row:last-child{border-bottom:0}
+.report-category-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#66515b;font-size:12px}
+.report-category-top strong{white-space:nowrap;font-size:11px}
+.report-category-name{display:flex;align-items:center;gap:8px;font-weight:700;min-width:0}
+.report-category-rank{width:23px;height:23px;flex:0 0 23px;border-radius:7px;background:#faedf2;color:#a96983;display:grid;place-items:center;font-size:10px}
+.report-category-bar{height:7px;margin:9px 0 6px;background:#f6e9ee;border-radius:20px;overflow:hidden}
+.report-category-bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#d98eaa,#b64e78)}
+.report-category-total{font-size:11px;font-weight:700;color:#a96983;text-align:right}
+.report-transaction-section{margin-top:18px}
+.report-transactions-panel{margin-bottom:20px;border:1px solid #e8d3dc;box-shadow:0 7px 22px rgba(126,79,98,.08)}
+.report-table-wrap{width:100%;overflow-x:auto;border:1px solid #eadde2;border-radius:12px;background:#fff}
+.report-table{width:100%;border-collapse:separate;border-spacing:0;min-width:650px}
+.report-table th{background:#f4dce5;color:#85445f;text-align:center;font-size:12px;font-weight:700;padding:12px;border-top:1px solid #e8cbd7;border-bottom:1px solid #e4c5d2;white-space:nowrap}
+.report-table th:first-child{border-radius:9px 0 0 0}.report-table th:last-child{border-radius:0 9px 0 0}
+.report-table td{border-bottom:1px solid #eee4e8;padding:12px;color:#55434b;font-size:12px;font-weight:600;vertical-align:middle;text-align:center}
+.report-table td strong{color:#493840;font-weight:800}
+.report-table tbody tr:hover{background:#fffafd}
+.report-method{display:inline-block;border-radius:20px;padding:6px 11px;font-size:10px;font-weight:800;letter-spacing:.2px;text-transform:uppercase;white-space:nowrap}
+.report-method.method-tunai{background:#fff0df;color:#a96525;border:1px solid #f3d7b8}
+.report-method.method-qris{background:#e9f2ff;color:#356da8;border:1px solid #cfe1f8}
+.report-empty{text-align:center;padding:24px!important;color:#a19499!important;font-size:12px}
+.report-print-title{display:none}
+@media(max-width:1100px){.report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.report-filter-grid,.report-filter-grid.is-range{grid-template-columns:repeat(3,minmax(0,1fr))}.report-content-grid{grid-template-columns:1fr;grid-template-rows:auto}.report-content-grid>.report-panel:first-child,.report-content-grid>.report-panel:nth-child(2){grid-column:1;grid-row:auto}.report-content-grid>.report-best-sellers{grid-column:1;grid-row:3}.report-content-grid>.report-category-sales{grid-column:1;grid-row:4}.report-donut-layout{justify-content:center}.report-donut-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.report-heading h2{font-size:21px}.report-panel{padding:15px}.report-summary{grid-template-columns:1fr 1fr;gap:10px}.report-summary-card{padding:14px;min-height:105px}.report-summary-card .value{font-size:20px}.report-icon{width:40px;height:40px;flex-basis:40px}.report-filter-grid,.report-filter-grid.is-range{grid-template-columns:repeat(2,minmax(0,1fr))}.report-filter-actions{display:grid;grid-template-columns:1fr 1fr}.report-filter-actions .report-btn{width:100%;padding:10px 8px;font-size:11px}.report-line-chart,.report-line-chart svg{height:270px}.report-donut-layout{gap:16px}.report-donut{width:190px;height:190px;flex-basis:190px}.report-donut:before{inset:27px}.report-donut-legend{grid-template-columns:1fr;flex-basis:auto}.report-product-rank{grid-template-columns:27px 40px minmax(0,1fr);gap:8px}.report-product-photo,.report-product-placeholder{width:40px;height:40px}.report-product-total{grid-column:3;text-align:left;margin-top:-5px}.report-panel-head{align-items:flex-start}.report-period-pill{font-size:10px;padding:6px 9px}}
+@media(max-width:420px){.report-summary{grid-template-columns:1fr}.report-filter-grid,.report-filter-grid.is-range{grid-template-columns:1fr}.report-actions{width:100%}.report-actions .report-btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.report-line-path,.report-line-area,.report-line-dot{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}}
+@media print{@page{margin:14mm}body{background:#fff!important}.sidebar,.main-header,.report-no-print,.sidebar-overlay,.menu-toggle,.theme-toggle{display:none!important}.main-content,.content,.dashboard-content{margin:0!important;padding:0!important;width:100%!important}.report-print-title{display:block;margin-bottom:18px}.report-panel,.report-summary-card{box-shadow:none;break-inside:avoid}.report-table th{background:#f3f3f3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Dark mode */
+body.dark-mode .report-heading h2,body.dark-mode .report-panel h3,body.dark-mode .report-summary-card .value,body.dark-mode .report-donut-center strong,body.dark-mode .report-product-name{color:#f7edf1}
+body.dark-mode .report-heading p,body.dark-mode .report-muted,body.dark-mode .report-period,body.dark-mode .report-legend-meta,body.dark-mode .report-product-sub{color:#c4b2bb}
+body.dark-mode .report-panel,body.dark-mode .report-summary-card{background:#332a31;border-color:#51404a;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+body.dark-mode .report-summary-card:after{background:#59404d;opacity:.45}
+body.dark-mode .report-summary-card .label,body.dark-mode .report-summary-card:nth-child(2) .label,body.dark-mode .report-summary-card:nth-child(3) .label,body.dark-mode .report-summary-card:nth-child(2) .value,body.dark-mode .report-summary-card:nth-child(3) .value{color:#f1c6d6}
+body.dark-mode .report-icon{background:#493440;color:#efb8cc}
+body.dark-mode .report-field label{color:#f0c7d6}
+body.dark-mode .report-field input,body.dark-mode .report-field select{background:#292229;color:#f3e9ee;border-color:#5a4651;color-scheme:dark}
+body.dark-mode .report-btn-light,body.dark-mode .report-period-pill,body.dark-mode .report-method{background:#51404c;color:#f1c6d6;border-color:#654657}
+body.dark-mode .report-line-grid{stroke:#594653}
+body.dark-mode .report-line-axis,body.dark-mode .report-line-label{fill:#d7c5ce}
+body.dark-mode .report-line-dot{fill:#332a31;stroke:#e5a2bb}
+body.dark-mode .report-line-value-bg{fill:#513746;stroke:#795064}
+body.dark-mode .report-line-value{fill:#f6d5e2}
+body.dark-mode .report-chart-info{background:#493440;border-color:#654657;color:#ead5df}
+body.dark-mode .report-donut:before{background:#332a31;box-shadow:inset 0 0 0 1px #594653}
+body.dark-mode .report-donut-center span{color:#c4b2bb}
+body.dark-mode .report-legend-name{color:#f0dce5}
+body.dark-mode .report-product-rank,body.dark-mode .report-category-row{border-color:#51404a}
+body.dark-mode .report-product-photo,body.dark-mode .report-product-placeholder{background:#3d3038;border-color:#5a4651}
+body.dark-mode .report-category-top{color:#ead5df}
+body.dark-mode .report-category-bar{background:#493943}
+body.dark-mode .report-table th{color:#e2cbd5;background:#493440;border-color:#5a4651;font-weight:700}
+body.dark-mode .report-table td{color:#e6dbe1;border-color:#51404a;font-weight:600}
+body.dark-mode .report-table td strong{color:#f7edf1}
+body.dark-mode .report-table tbody tr:hover{background:#40313c}
+body.dark-mode .report-empty{color:#c4b2bb!important}
+@media print{body.dark-mode .report-panel,body.dark-mode .report-summary-card{background:#fff!important;color:#333!important}}
+
+/* FIX FINAL: DAFTAR TRANSAKSI MEMAKAI SELURUH LEBAR AREA KONTEN */
+.report-transaction-section {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    flex: 0 0 100% !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+}
+.report-transactions-panel {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+.report-transactions-panel .report-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
+}
+.report-transactions-panel .report-table {
+    width: 100% !important;
+    min-width: 900px !important;
+    table-layout: auto !important;
+}
+.report-transactions-panel .report-table th,
+.report-transactions-panel .report-table td {
+    white-space: nowrap;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+@media (max-width: 700px) {
+    .report-transactions-panel .report-table {
+        min-width: 850px !important;
+    }
+}
+
+
+/* PENJUALAN PER KATEGORI — grafik batang vertikal */
+.report-category-chart {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 34px;
+}
+.report-category-yaxis {
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 0 30px;
+    box-sizing: border-box;
+    color: #897982;
+    font-size: 10px;
+    text-align: right;
+}
+.report-category-plot {
+    position: relative;
+    height: 220px;
+    min-width: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    background:
+        linear-gradient(to bottom,
+            transparent 0,
+            transparent 189px,
+            #eadfe4 189px,
+            #eadfe4 190px,
+            transparent 190px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 37px,
+            #f0e7eb 37px,
+            #f0e7eb 38px
+        );
+    background-repeat: no-repeat;
+}
+.report-category-column {
+    position: relative;
+    z-index: 1;
+    width: min(22%, 125px);
+    min-width: 64px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+.report-category-bar-wrap {
+    position: relative;
+    width: 100%;
+    height: 190px;
+    flex: 0 0 190px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.report-category-bar-vertical {
+    position: relative;
+    width: min(100%, 138px);
+    min-height: 5px;
+    border-radius: 13px 13px 3px 3px;
+    background: linear-gradient(180deg, #e987ad 0%, #c84f80 100%);
+    box-shadow: 0 5px 12px rgba(190, 77, 121, .12);
+}
+.report-category-column:nth-child(2) .report-category-bar-vertical {
+    background: linear-gradient(180deg, #f0a4bf 0%, #d9789e 100%);
+}
+.report-category-column:nth-child(3) .report-category-bar-vertical {
+    background: linear-gradient(180deg, #f8c9d9 0%, #e9a4bd 100%);
+}
+.report-category-count {
+    position: absolute;
+    left: 50%;
+    top: -34px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 18px;
+    background: #fde8f0;
+    color: #59434d;
+    font-size: 11px;
+    font-weight: 800;
+}
+.report-category-revenue {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: calc(100% - 8px);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+.report-category-column:nth-child(3) .report-category-revenue {
+    color: #87445f;
+}
+.report-category-caption {
+    height: 30px;
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 3px;
+    box-sizing: border-box;
+}
+.report-category-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 11px;
+    border-radius: 18px;
+    background: #fdebf2;
+    color: #57434c;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+.report-category-insight {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 42px;
+    padding: 12px 14px;
+    border: 1px solid #f3dce5;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #fff0f5, #fceaf1);
+    color: #705560;
+    font-size: 11px;
+    line-height: 1.55;
+}
+.report-category-insight-icon {
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #c65d86;
+    border-radius: 50%;
+    color: #b64e78;
+    font-weight: 800;
+}
+.report-category-insight strong { color: #a33f68; }
+body.dark-mode .report-category-yaxis { color: #d7c5ce; }
+body.dark-mode .report-category-plot { border-color: #594653; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(20% - 1px), #594653 calc(20% - 1px), #594653 20%); }
+body.dark-mode .report-category-count, body.dark-mode .report-category-chip { background: #51404c; color: #f1dce5; }
+body.dark-mode .report-category-insight { background: #493440; border-color: #654657; color: #ead5df; }
+body.dark-mode .report-category-insight strong { color: #f1b7ce; }
+@media(max-width:650px) {
+    .report-category-chart { grid-template-columns: 32px minmax(0,1fr); gap: 7px; }
+    .report-category-yaxis, .report-category-plot { height: 220px; }
+    .report-category-yaxis { padding-bottom: 32px; font-size: 9px; }
+    .report-category-bar-wrap { height: 180px; }
+    .report-category-column { min-width: 0; width: 30%; }
+    .report-category-chip { padding: 5px 7px; font-size: 9px; }
+    .report-category-revenue { font-size: 9px; }
+}
+
+
+
+.report-category-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 6px 15px;
+    border-radius: 18px;
+    background: #fdebf2;
+    color: #57434c;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+body.dark-mode .report-category-chip {
+    background: #51404c;
+    color: #f1dce5;
+}
+@media(max-width:650px) {
+    .report-category-yaxis, .report-category-plot { height: 205px; }
+    .report-category-yaxis { padding-bottom: 28px; }
+    .report-category-plot { background: linear-gradient(to bottom, transparent 0, transparent 176px, #eadfe4 176px, #eadfe4 177px, transparent 177px), repeating-linear-gradient(to bottom, transparent 0, transparent 34px, #f0e7eb 34px, #f0e7eb 35px); background-repeat: no-repeat; }
+    .report-category-column { height: 205px; }
+    .report-category-bar-wrap { height: 177px; flex-basis: 177px; }
+    .report-category-caption { height: 28px; flex-basis: 28px; }
+    .report-category-insight { margin-top: 34px; }
+    .report-category-column { min-width: 0; width: 30%; }
+    .report-category-icon { width: 20px; height: 20px; flex-basis: 20px; }
+    .report-category-icon svg { width: 13px; height: 13px; }
+}
+
+
+.report-table th,
+.report-table td {
+    text-align: center !important;
+}
+.report-table td strong {
+    display: inline-block;
+}
+.report-table td .report-method {
+    margin-inline: auto;
+}
+
+
+/* Tampilan laporan lebih ringkas pada zoom browser 100% */
+.report-page {
+    zoom: .85;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+@media (max-width: 700px) {
+    .report-page {
+        zoom: 1;
+        width: 100%;
+    }
+}
+
+/* ===== CSS tambahan dan penyempurnaan tampilan ===== */
+
+body.dark-mode .report-table-wrap{background:#30262d;border-color:#5a4651}
+body.dark-mode .report-transactions-panel{border-color:#5a4651}
+body.dark-mode .report-method.method-tunai{background:#4a382b;color:#f2c18e;border-color:#76553a}
+body.dark-mode .report-method.method-qris{background:#293c52;color:#a9d0ff;border-color:#405d7c}
+
+/* Finishing touches for the report filter and centered payment legend */
+.report-panel.report-no-print .report-field input,
+.report-panel.report-no-print .report-field select {
+    background-color: #ffffff;
+    border-color: #dfc2ce;
+}
+.report-donut-legend .report-legend-item > div {
+    min-width: 0;
+}
+@media (max-width: 650px) {
+    .report-donut-legend {
+        gap: 10px;
+    }
+    .report-legend-name,
+    .report-legend-meta {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* Filter Laporan: pink fill belongs to the whole panel */
+.report-panel.report-no-print {
+    background: linear-gradient(110deg, #fff0f5 0%, #fbe7ef 100%);
+    border-color: #efd2de;
+}
+.report-panel.report-no-print .report-panel-head h3 {
+    color: #754057;
+}
+.report-panel.report-no-print .report-muted {
+    color: #9a7e89;
+}
+
+/* =====================================================
+   DONUTIFY - FINAL DARK MODE OVERRIDES
+   Diletakkan paling akhir agar tidak ditimpa style filter Light Mode.
+   ===================================================== */
+body.dark-mode .report-panel.report-no-print {
+    background: linear-gradient(110deg, #382b34 0%, #30262e 100%) !important;
+    border-color: #594451 !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18) !important;
+}
+body.dark-mode .report-panel.report-no-print .report-panel-head h3,
+body.dark-mode .report-panel.report-no-print h3 {
+    color: #f4d8e3 !important;
+}
+body.dark-mode .report-panel.report-no-print .report-muted {
+    color: #cbb6c1 !important;
+}
+body.dark-mode .report-panel.report-no-print .report-field label {
+    color: #f0c8d8 !important;
+}
+body.dark-mode .report-panel.report-no-print .report-field input,
+body.dark-mode .report-panel.report-no-print .report-field select {
+    color: #f5eaf0 !important;
+    background-color: #292229 !important;
+    border: 1px solid #66505d !important;
+    color-scheme: dark;
+    box-shadow: none;
+}
+body.dark-mode .report-panel.report-no-print .report-field input::placeholder {
+    color: #a995a0 !important;
+    opacity: 1;
+}
+body.dark-mode .report-panel.report-no-print .report-field input:focus,
+body.dark-mode .report-panel.report-no-print .report-field select:focus {
+    background-color: #302630 !important;
+    border-color: #d17b9e !important;
+    box-shadow: 0 0 0 3px rgba(209,123,158,.18) !important;
+    outline: none !important;
+}
+body.dark-mode .report-panel.report-no-print .report-field select option {
+    color: #f5eaf0;
+    background: #292229;
+}
+body.dark-mode .report-panel.report-no-print .report-btn-light {
+    color: #f3d5e1 !important;
+    background: #51404c !important;
+    border-color: #705364 !important;
+}
+body.dark-mode .report-panel.report-no-print .report-btn-light:hover {
+    background: #604858 !important;
+}
+body.dark-mode .report-period-pill {
+    color: #f1c6d6;
+    background: #51404c;
+}
+body.dark-mode .report-summary-card:nth-child(2),
+body.dark-mode .report-summary-card:nth-child(3) {
+    background: #332a31 !important;
+    border-color: #51404a !important;
+}
+body.dark-mode .report-summary-card:nth-child(2) .label,
+body.dark-mode .report-summary-card:nth-child(3) .label,
+body.dark-mode .report-summary-card:nth-child(2) .value,
+body.dark-mode .report-summary-card:nth-child(3) .value,
+body.dark-mode .report-summary-card:nth-child(2) .report-period,
+body.dark-mode .report-summary-card:nth-child(3) .report-period {
+    color: #f1c6d6 !important;
+}
+body.dark-mode .report-category-plot {
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(20% - 1px), #594653 calc(20% - 1px), #594653 20%) !important;
+}
+body.dark-mode .report-category-chip,
+body.dark-mode .report-category-count {
+    background: #51404c !important;
+    color: #f1dce5 !important;
+}
+body.dark-mode .report-category-insight {
+    background: #493440 !important;
+    border-color: #654657 !important;
+    color: #ead5df !important;
+}
+body.dark-mode .report-category-insight strong {
+    color: #f1b7ce !important;
+}
+
+
+
+/* =====================================================
+   DONUTIFY - TAMPILAN LEBIH RINGKAS
+   Mengecilkan jarak, kartu, grafik, dan tabel tanpa
+   mengubah query, data, maupun fungsi laporan.
+   ===================================================== */
+@media (min-width: 1101px) {
+    .report-heading {
+        margin: 2px 0 14px;
+        gap: 12px;
+    }
+
+    .report-heading h2 {
+        font-size: 22px;
+        margin-bottom: 4px;
+    }
+
+    .report-heading p {
+        font-size: 12px;
+    }
+
+    .report-btn {
+        min-height: 37px;
+        padding: 8px 12px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    .report-panel {
+        padding: 15px 17px;
+        margin-bottom: 14px;
+        border-radius: 15px;
+    }
+
+    .report-panel-head {
+        margin-bottom: 11px;
+        gap: 10px;
+    }
+
+    .report-panel h3 {
+        font-size: 15px;
+    }
+
+    .report-muted {
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .report-filter-grid,
+    .report-filter-grid.is-range {
+        gap: 10px;
+    }
+
+    .report-field label {
+        font-size: 11px;
+    }
+
+    .report-field input,
+    .report-field select {
+        min-height: 37px;
+        padding: 8px 10px;
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    .report-filter-actions {
+        gap: 8px;
+        margin-top: 1px;
+    }
+
+    .report-summary {
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+
+    .report-summary-card {
+        min-height: 104px;
+        padding: 14px 15px;
+        border-radius: 15px;
+    }
+
+    .report-summary-top {
+        gap: 10px;
+    }
+
+    .report-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .report-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .report-summary-card .label {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .report-summary-card .value {
+        font-size: 21px;
+    }
+
+    .report-period {
+        font-size: 10px;
+        margin-top: 9px;
+    }
+
+    .report-content-grid {
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .report-line-chart,
+    .report-line-chart svg {
+        height: 255px;
+    }
+
+    .report-donut-layout {
+        gap: 16px;
+        padding: 12px 0 7px;
+    }
+
+    .report-donut {
+        width: 190px;
+        height: 190px;
+        flex-basis: 190px;
+    }
+
+    .report-donut:before {
+        inset: 27px;
+    }
+
+    .report-donut-center strong {
+        font-size: 18px;
+    }
+
+    .report-donut-center span,
+    .report-legend-name {
+        font-size: 11px;
+    }
+
+    .report-legend-meta {
+        font-size: 10px;
+    }
+
+    .report-product-rank {
+        grid-template-columns: 27px 40px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 8px 0;
+    }
+
+    .report-product-photo,
+    .report-product-placeholder {
+        width: 40px;
+        height: 40px;
+    }
+
+    .report-product-name {
+        font-size: 11px;
+    }
+
+    .report-product-sub,
+    .report-product-total {
+        font-size: 10px;
+    }
+
+    .report-category-chart {
+        margin-top: 26px;
+    }
+
+    .report-category-yaxis,
+    .report-category-plot,
+    .report-category-column {
+        height: 195px;
+    }
+
+    .report-category-bar-wrap {
+        height: 165px;
+        flex-basis: 165px;
+    }
+
+    .report-category-caption {
+        height: 30px;
+        flex-basis: 30px;
+    }
+
+    .report-category-insight {
+        margin-top: 30px;
+        padding: 10px 12px;
+    }
+
+    .report-transaction-section {
+        margin-top: 14px;
+    }
+
+    .report-transactions-panel {
+        margin-bottom: 15px;
+    }
+
+    .report-table th {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .report-table td {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+    .report-method {
+        padding: 5px 9px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .report-panel {
+        padding: 16px;
+    }
+
+    .report-summary-card {
+        min-height: 110px;
+        padding: 15px;
+    }
+
+    .report-line-chart,
+    .report-line-chart svg {
+        height: 270px;
+    }
+}
+
+
+/* Bubble metode pembayaran Transfer - pink seperti Riwayat Transaksi */
+.report-method.method-transfer{background:#fbe8f0;color:#a94f73;border:1px solid #efcbd9}
+body.dark-mode .report-method.method-transfer{background:#513342;color:#f2bfd1;border-color:#795064}
+
+/* Filter rentang tanggal: semua enam kolom dibuat sejajar dalam satu baris */
+@media (min-width: 1101px) {
+    .report-filter-grid.is-range {
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        column-gap: 10px !important;
+        row-gap: 10px !important;
+        align-items: end;
+    }
+
+    .report-filter-grid.is-range > .report-field {
+        min-width: 0 !important;
+        width: 100%;
+    }
+
+    .report-filter-grid.is-range > .report-field input,
+    .report-filter-grid.is-range > .report-field select {
+        width: 100%;
+        min-width: 0 !important;
+        padding-left: 9px;
+        padding-right: 9px;
+        font-size: 12px;
+    }
+
+    .report-filter-grid.is-range > .report-filter-actions {
+        grid-column: 1 / -1;
+    }
+}

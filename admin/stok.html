@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manajemen Stok - Donutify</title>
+<link rel="stylesheet" href="../assets/css/admin-repair.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="shared.js"></script>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+renderShell('stok','Manajemen Stok');
+
+document.getElementById('page').innerHTML = `
+<div class="page-heading">
+    <div>
+        <h1>Manajemen Stok</h1>
+        <p>Kelola persediaan dan pantau riwayat stok produk Donutify.</p>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <span class="stat-icon"><i data-lucide="package"></i></span>
+        <div><strong id="sProd">0</strong><span>Total Produk</span></div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon"><i data-lucide="boxes"></i></span>
+        <div><strong id="sUnits">0</strong><span>Total Unit Stok</span></div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon"><i data-lucide="alert-triangle"></i></span>
+        <div><strong id="sLow">0</strong><span>Stok Menipis</span></div>
+    </div>
+    <div class="stat">
+        <span class="stat-icon"><i data-lucide="package-x"></i></span>
+        <div><strong id="sEmpty">0</strong><span>Stok Habis</span></div>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Tambah Stok Masuk</h2>
+            <p>Catat hasil produksi donat, cookies, atau minuman yang siap dijual.</p>
+        </div>
+    </div>
+
+    <div class="form-grid" style="grid-template-columns:1.3fr .7fr 1.4fr">
+        <div class="form-group">
+            <label>Nama Produk</label>
+            <select id="inProduct" required>
+                <option value="" selected disabled>Pilih Produk</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Stok Masuk</label>
+            <input id="inQty" type="number" min="1" placeholder="Contoh: 20">
+        </div>
+
+        <div class="form-group">
+            <label>Keterangan</label>
+            <input id="inNote" placeholder="Hasil produksi">
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn primary" onclick="moveStock('Masuk')">Simpan Stok</button>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Catat Stok Keluar</h2>
+            <p>Catat produk rusak, kedaluwarsa, atau alasan lainnya.</p>
+        </div>
+    </div>
+
+    <div class="form-grid" style="grid-template-columns:1.2fr .7fr 1.2fr">
+        <div class="form-group">
+            <label>Nama Produk</label>
+            <select id="outProduct" required>
+                <option value="" selected disabled>Pilih Produk</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Stok Keluar</label>
+            <input id="outQty" type="number" min="1" placeholder="Contoh: 2">
+        </div>
+
+        <div class="form-group">
+            <label>Alasan Pengurangan</label>
+            <select id="outNote">
+                <option value="Produk rusak">Produk rusak</option>
+                <option value="Kedaluwarsa">Kedaluwarsa</option>
+                <option value="Penggunaan internal">Penggunaan internal</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn primary" onclick="moveStock('Keluar')">Catat Stok Keluar</button>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Daftar Stok Produk</h2>
+            <p>Informasi jumlah persediaan dan batas minimum setiap produk.</p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <input id="q" class="field search" placeholder="Cari nama atau kode produk...">
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Produk</th>
+                    <th>Kategori</th>
+                    <th>Stok Saat Ini</th>
+                    <th>Stok Minimum</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="stockRows"></tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Riwayat Perubahan Stok</h2>
+            <p>Catatan stok masuk dan keluar.</p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Produk</th>
+                    <th>Jenis</th>
+                    <th>Jumlah</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody id="moveRows"></tbody>
+        </table>
+    </div>
+</section>
+`;
+
+
+/* DROPDOWN PRODUK */
+
+function loadProductOptions() {
+    const products = getProducts().filter(p => p.active);
+
+    ['inProduct', 'outProduct'].forEach(id => {
+        const select = document.getElementById(id);
+        const selectedValue = select.value;
+
+        select.innerHTML = `
+            <option value="" disabled selected>Pilih Produk</option>
+        `;
+
+        products.forEach(product => {
+            const option = document.createElement('option');
+            option.value = product.id;
+            option.textContent = `${product.name} (stok: ${product.stock})`;
+            select.appendChild(option);
+        });
+
+        if (products.some(p => p.id === selectedValue)) {
+            select.value = selectedValue;
+        }
+    });
+}
+
+
+/* TAMPILKAN DATA */
+
+function draw() {
+    const p = getProducts();
+    const m = readStore(STORAGE.movements, []);
+
+    const low = p.filter(x => x.stock > 0 && x.stock <= x.minStock).length;
+
+    document.getElementById('sProd').textContent = p.length;
+    document.getElementById('sUnits').textContent =
+        p.reduce((a, x) => a + Number(x.stock), 0);
+    document.getElementById('sLow').textContent = low;
+    document.getElementById('sEmpty').textContent =
+        p.filter(x => x.stock <= 0).length;
+
+    const q = document.getElementById('q').value.toLowerCase();
+
+    document.getElementById('stockRows').innerHTML =
+        p.filter(x =>
+            x.name.toLowerCase().includes(q) ||
+            x.id.toLowerCase().includes(q)
+        ).map((x, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td>
+                    <div class="prod-cell">
+                        <img class="prod-thumb" src="${productImg(x.image)}" alt="${esc(x.name)}">
+                        <b>${esc(x.name)}</b>
+                    </div>
+                </td>
+                <td>${esc(x.category)}</td>
+                <td><b>${x.stock}</b></td>
+                <td>${x.minStock}</td>
+                <td>
+                    <span class="badge ${x.stock <= x.minStock ? 'warn' : ''}">
+                        ${x.stock <= 0 ? 'Habis' : x.stock <= x.minStock ? 'Menipis' : 'Tersedia'}
+                    </span>
+                </td>
+            </tr>
+        `).join('') || `
+            <tr><td colspan="6" class="empty">Produk tidak ditemukan.</td></tr>
+        `;
+
+    document.getElementById('moveRows').innerHTML =
+        m.slice().reverse().map(x => `
+            <tr>
+                <td>${new Date(x.date).toLocaleString('id-ID')}</td>
+                <td>${esc(x.name)}</td>
+                <td>
+                    <span class="badge ${x.type === 'Masuk' ? '' : 'warn'}">${esc(x.type)}</span>
+                </td>
+                <td>${x.qty}</td>
+                <td>${esc(x.note)}</td>
+            </tr>
+        `).join('') || `
+            <tr><td colspan="5" class="empty">Belum ada riwayat perubahan stok.</td></tr>
+        `;
+
+    loadProductOptions();
+
+    if (window.lucide) lucide.createIcons();
+}
+
+
+/* PROSES STOK */
+
+window.moveStock = function(type) {
+    const isIn = type === 'Masuk';
+
+    const id = document.getElementById(
+        isIn ? 'inProduct' : 'outProduct'
+    ).value;
+
+    const qtyInput = document.getElementById(
+        isIn ? 'inQty' : 'outQty'
+    );
+
+    const qty = Number(qtyInput.value);
+
+    const noteInput = document.getElementById(
+        isIn ? 'inNote' : 'outNote'
+    );
+
+    const note = noteInput.value.trim();
+
+    const p = getProducts();
+    const x = p.find(product => product.id === id);
+
+    if (!x) {
+        alert('Silakan pilih produk terlebih dahulu.');
+        return;
+    }
+
+    if (!Number.isInteger(qty) || qty < 1) {
+        alert('Masukkan jumlah stok yang valid.');
+        qtyInput.focus();
+        return;
+    }
+
+    if (!isIn && qty > x.stock) {
+        alert('Stok tidak mencukupi.');
+        return;
+    }
+
+    if (isIn && !note) {
+        alert('Silakan isi keterangan stok masuk.');
+        noteInput.focus();
+        return;
+    }
+
+    x.stock += isIn ? qty : -qty;
+
+    setProducts(p);
+
+    const m = readStore(STORAGE.movements, []);
+
+    m.push({
+        date: new Date().toISOString(),
+        name: x.name,
+        type: type,
+        qty: qty,
+        note: note
+    });
+
+    writeStore(STORAGE.movements, m);
+
+    document.getElementById(
+        isIn ? 'inProduct' : 'outProduct'
+    ).value = '';
+
+    qtyInput.value = '';
+
+    if (isIn) {
+        noteInput.value = '';
+    } else {
+        noteInput.selectedIndex = 0;
+    }
+
+    draw();
+
+    alert('Perubahan stok berhasil disimpan.');
+};
+
+
+/* PENCARIAN DAN INISIALISASI */
+
+document.getElementById('q').addEventListener('input', draw);
+
+draw();
+
+if (window.lucide) lucide.createIcons();
+
+</script>
+</body>
+</html>

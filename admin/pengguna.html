@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manajemen Pengguna - Donutify</title>
+
+<link rel="stylesheet" href="../assets/css/admin-repair.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="shared.js"></script>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+renderShell('pengguna', 'Manajemen Pengguna');
+
+let editIndex = -1;
+
+function draw() {
+    const users = getUsers();
+
+    document.getElementById('uTotal').textContent = users.length;
+
+    document.getElementById('uAdmin').textContent =
+        users.filter(x =>
+            String(x.role).toLowerCase().includes('admin')
+        ).length;
+
+    document.getElementById('uCashier').textContent =
+        users.filter(x =>
+            String(x.role).toLowerCase() === 'kasir'
+        ).length;
+
+    document.getElementById('uOff').textContent =
+        users.filter(x => !x.active).length;
+
+    document.getElementById('userRows').innerHTML = users.map((x, i) => `
+        <tr>
+            <td>${i + 1}</td>
+
+            <td>
+                <div class="prod-cell">
+                    <span class="avatar">
+                        ${esc((x.name || '?').slice(0, 1).toUpperCase())}
+                    </span>
+                    <b>${esc(x.name)}</b>
+                </div>
+            </td>
+
+            <td>${esc(x.username)}</td>
+            <td>${esc(x.role)}</td>
+
+            <td>
+                <span class="badge ${x.active ? '' : 'off'}">
+                    ${x.active ? 'Aktif' : 'Nonaktif'}
+                </span>
+            </td>
+
+            <td>
+                <div class="actions">
+                    <button class="icon-action"
+                        onclick="editUser(${i})"
+                        title="Edit pengguna">
+                        <i data-lucide="pencil"></i>
+                    </button>
+
+                    <button class="icon-action"
+                        onclick="toggleUser(${i})"
+                        title="Ubah status">
+                        <i data-lucide="power"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    `).join('');
+
+    if (window.lucide) lucide.createIcons();
+}
+
+document.getElementById('page').innerHTML = `
+    <div class="page-heading">
+        <div>
+            <h1>Manajemen Pengguna</h1>
+            <p>Kelola akun Admin dan Kasir Donutify dengan mudah.</p>
+        </div>
+
+        <button class="btn primary" onclick="openUser()">
+            ＋ Tambah Pengguna
+        </button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-icon">
+                <i data-lucide="users"></i>
+            </span>
+            <div>
+                <strong id="uTotal">0</strong>
+                <span>Total Pengguna</span>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon">
+                <i data-lucide="shield-check"></i>
+            </span>
+            <div>
+                <strong id="uAdmin">0</strong>
+                <span>Administrator</span>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon">
+                <i data-lucide="user-round"></i>
+            </span>
+            <div>
+                <strong id="uCashier">0</strong>
+                <span>Kasir</span>
+            </div>
+        </div>
+
+        <div class="stat">
+            <span class="stat-icon">
+                <i data-lucide="user-x"></i>
+            </span>
+            <div>
+                <strong id="uOff">0</strong>
+                <span>Akun Nonaktif</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Daftar Pengguna</h2>
+                <p>Informasi akun Admin dan Kasir yang terdaftar di Donutify.</p>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userRows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="modal-backdrop" id="userModal">
+        <div class="modal">
+
+            <h3 id="userTitle">Tambah Pengguna</h3>
+
+            <div class="modal-body">
+
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input
+                        id="uName"
+                        type="text"
+                        placeholder="Masukkan nama lengkap"
+                    >
+                </div>
+
+                <div class="form-grid" style="padding:0">
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input
+                            id="uUsername"
+                            type="text"
+                            placeholder="Masukkan username"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="uRole">
+                            <option value="Kasir">Kasir</option>
+                            <option value="Administrator">Administrator</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input
+                        id="uPassword"
+                        type="password"
+                        placeholder="Masukkan password"
+                    >
+                    <small id="passwordInfo">
+                        Password wajib diisi untuk akun baru.
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn" onclick="closeUser()">Batal</button>
+                <button class="btn primary" onclick="saveUser()">Simpan</button>
+            </div>
+
+        </div>
+    </div>
+`;
+
+window.openUser = function() {
+    editIndex = -1;
+
+    document.getElementById('userTitle').textContent =
+        'Tambah Pengguna';
+
+    document.getElementById('uName').value = '';
+    document.getElementById('uUsername').value = '';
+    document.getElementById('uPassword').value = '';
+    document.getElementById('uRole').value = 'Kasir';
+
+    document.getElementById('passwordInfo').textContent =
+        'Password wajib diisi untuk akun baru.';
+
+    document.getElementById('userModal').classList.add('show');
+};
+
+window.closeUser = function() {
+    document.getElementById('userModal').classList.remove('show');
+};
+
+window.editUser = function(i) {
+    const users = getUsers();
+    const user = users[i];
+
+    editIndex = i;
+
+    document.getElementById('userTitle').textContent =
+        'Edit Pengguna';
+
+    document.getElementById('uName').value = user.name || '';
+    document.getElementById('uUsername').value = user.username || '';
+    document.getElementById('uRole').value = user.role || 'Kasir';
+    document.getElementById('uPassword').value = '';
+
+    document.getElementById('passwordInfo').textContent =
+        user.password
+            ? 'Kosongkan jika tidak ingin mengganti password.'
+            : 'Akun ini belum memiliki password. Silakan buat password baru.';
+
+    document.getElementById('userModal').classList.add('show');
+};
+
+window.saveUser = function() {
+    const users = getUsers();
+
+    const name = document.getElementById('uName').value.trim();
+    const username = document.getElementById('uUsername').value.trim();
+    const password = document.getElementById('uPassword').value;
+    const role = document.getElementById('uRole').value;
+
+    if (!name || !username) {
+        alert('Nama lengkap dan username wajib diisi.');
+        return;
+    }
+
+    const oldUser = editIndex >= 0 ? users[editIndex] : null;
+
+    if (!oldUser && !password) {
+        alert('Password wajib diisi untuk pengguna baru.');
+        return;
+    }
+
+    if (password && password.length < 6) {
+        alert('Password minimal 6 karakter.');
+        return;
+    }
+
+    if (oldUser && !oldUser.password && !password) {
+        alert('Buat password untuk akun ini terlebih dahulu.');
+        return;
+    }
+
+    const duplicate = users.some((x, i) =>
+        i !== editIndex &&
+        String(x.username).toLowerCase() === username.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert('Username sudah digunakan.');
+        return;
+    }
+
+    if (editIndex >= 0) {
+        users[editIndex] = {
+            ...oldUser,
+            name,
+            username,
+            role,
+            ...(password ? { password } : {})
+        };
+    } else {
+        users.push({
+            name,
+            username,
+            password,
+            role,
+            active: true
+        });
+    }
+
+    writeStore(STORAGE.users, users);
+
+    closeUser();
+    draw();
+
+    alert('Data pengguna berhasil disimpan.');
+};
+
+window.toggleUser = function(i) {
+    const users = getUsers();
+
+    if (!confirm('Yakin ingin mengubah status akun ini?')) {
+        return;
+    }
+
+    users[i].active = !users[i].active;
+
+    writeStore(STORAGE.users, users);
+    draw();
+};
+
+draw();
+
+if (window.lucide) lucide.createIcons();
+</script>
+
+</body>
+</html>

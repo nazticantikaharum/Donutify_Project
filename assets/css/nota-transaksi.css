@@ -1,0 +1,251 @@
+/* =========================================================
+   NOTA TRANSAKSI DONUTIFY
+   Khusus untuk popup nota di halaman transaksi.html.
+   Tidak mengatur body, sidebar, grid, atau kartu produk.
+   ========================================================= */
+
+#receiptOverlay.history-receipt-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: rgba(45, 29, 38, .48);
+}
+
+#receiptOverlay .history-receipt-box {
+    position: relative;
+    box-sizing: border-box;
+    width: min(390px, 94vw);
+    max-width: 390px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: auto;
+    padding: 18px 20px 16px;
+    border: 1px solid #f0e5e9;
+    border-radius: 12px;
+    background: #fff;
+    color: #57444a;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .20);
+}
+
+#receiptOverlay .history-receipt-close {
+    position: sticky;
+    float: right;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    margin: -6px -8px 0 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f8e9ef;
+    color: #a34d72;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#receiptOverlay .history-receipt-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #a65e76;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#receiptOverlay .history-receipt-brand img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+#receiptOverlay .history-receipt-box h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#receiptOverlay .history-receipt-subtitle {
+    margin: 5px 0 12px;
+    color: #947f87;
+    font-size: 12px;
+    text-align: center;
+}
+
+#receiptOverlay .history-receipt-section {
+    padding: 9px 0;
+    border-top: 1px dashed #dfcbd2;
+}
+
+#receiptOverlay .history-receipt-line {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 6px 0;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+#receiptOverlay .history-receipt-line span {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: #8d7b82;
+}
+
+#receiptOverlay .history-receipt-line strong {
+    flex: 0 0 auto;
+    max-width: 55%;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+#receiptOverlay .history-receipt-title {
+    margin-bottom: 7px;
+    color: #9a7b88;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+#receiptOverlay .history-receipt-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px dashed #dfcbd2;
+    border-bottom: 1px dashed #dfcbd2;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+#receiptOverlay .history-receipt-footer {
+    margin-top: 10px;
+    color: #947f87;
+    font-size: 11px;
+    text-align: center;
+}
+
+#receiptOverlay .history-receipt-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#receiptOverlay .history-receipt-actions button {
+    flex: 1;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: #c85f88;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Saat cetak, hanya nota yang terlihat. Ukuran dan susunan disamakan
+   dengan nota Riwayat Transaksi: A4, nota 145 mm, posisi tengah. */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        width: auto !important;
+        min-width: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #receiptOverlay,
+    #receiptOverlay * {
+        visibility: visible !important;
+    }
+
+    #receiptOverlay.history-receipt-overlay {
+        position: static !important;
+        display: block !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    #receiptOverlay .history-receipt-box {
+        display: block !important;
+        position: static !important;
+        box-sizing: border-box !important;
+        width: 145mm !important;
+        max-width: 145mm !important;
+        max-height: none !important;
+        margin: 0 auto !important;
+        padding: 10mm 12mm !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        color: #333 !important;
+        font-size: 15px !important;
+        break-inside: avoid;
+    }
+
+    #receiptOverlay .history-receipt-brand img {
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    #receiptOverlay .history-receipt-box h2 {
+        font-size: 26px !important;
+    }
+
+    #receiptOverlay .history-receipt-subtitle {
+        margin: 9px 0 20px !important;
+        font-size: 15px !important;
+    }
+
+    #receiptOverlay .history-receipt-line {
+        gap: 14px !important;
+        margin: 9px 0 !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        break-inside: avoid !important;
+    }
+
+    #receiptOverlay .history-receipt-title {
+        font-size: 12px !important;
+    }
+
+    #receiptOverlay .history-receipt-total {
+        padding: 12px 0 !important;
+        font-size: 19px !important;
+    }
+
+    #receiptOverlay .history-receipt-footer {
+        margin-top: 14px !important;
+        font-size: 14px !important;
+    }
+
+    #receiptOverlay .history-receipt-close,
+    #receiptOverlay .history-receipt-actions {
+        display: none !important;
+    }
+}

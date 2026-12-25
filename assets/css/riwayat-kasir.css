@@ -1,0 +1,895 @@
+/* =========================================================
+   DONUTIFY - RIWAYAT TRANSAKSI KASIR
+   File: assets/css/riwayat-kasir.css
+   ========================================================= */
+
+body { background: #fffaf7; }
+
+.history-content { padding: 15px 18px !important; }
+
+/* Ringkasan */
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 16px;
+}
+.history-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 88px;
+    padding: 15px 17px;
+    overflow: hidden;
+    background: linear-gradient(115deg, #fbe5ed, #fff1f4);
+    border: 1px solid #efd8e1;
+    border-radius: 15px;
+    box-shadow: 0 4px 13px rgba(151,76,107,.06);
+}
+.history-card:nth-child(2) {
+    background: linear-gradient(115deg, #fff0e2, #fff9ed);
+    border-color: #f0e1cf;
+}
+.history-card-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    color: #b64f79;
+    background: rgba(255,255,255,.88);
+    border-radius: 13px;
+}
+.history-card-icon svg { width: 23px; height: 23px; }
+.history-card-content p { margin: 0 0 4px; color: #806b73; font-size: 11px; }
+.history-card-content h3 { margin: 0; color: #963e64; font-size: 21px; font-weight: 750; }
+
+/* Filter */
+.history-filter {
+    padding: 15px 16px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fbe7ee, #fff2f5);
+    border: 1px solid #edc8d6;
+    border-radius: 14px;
+}
+.history-filter-heading { margin-bottom: 12px; }
+.history-filter-heading h3,
+.history-table-heading h3 {
+    margin: 0;
+    color: #573744;
+    font-size: 14px;
+    font-weight: 750;
+}
+.history-filter-grid {
+    display: grid;
+    grid-template-columns: minmax(125px, .85fr) minmax(220px, 1.35fr) minmax(145px, .9fr) minmax(170px, 1fr) auto;
+    gap: 9px;
+    align-items: end;
+}
+.history-filter-field { min-width: 0; }
+.history-filter-field[hidden] { display: none !important; }
+.history-filter-field label {
+    display: block;
+    margin-bottom: 5px;
+    color: #684c59;
+    font-size: 10px;
+    font-weight: 700;
+}
+.history-filter-field input,
+.history-filter-field select,
+.history-date-input input[type="date"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 9px;
+    color: #59464c;
+    background: #fff;
+    border: 1px solid #ead5de;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 11px;
+}
+.history-filter-field input:focus,
+.history-filter-field select:focus,
+.history-date-input input:focus {
+    border-color: #bd527d;
+    box-shadow: 0 0 0 2px rgba(189,82,125,.12);
+}
+.history-date-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 5px;
+    align-items: center;
+}
+.history-date-input { min-width: 0; }
+.history-date-range .history-date-input input {
+    padding: 0 5px;
+    font-size: 10px;
+}
+.history-date-separator {
+    padding: 6px 7px;
+    color: #a3486e;
+    background: #f4d5e1;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.history-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    white-space: nowrap;
+}
+.btn-reset-filter,
+.history-filter-actions .btn-view-nota {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.btn-reset-filter {
+    color: #a3486e;
+    background: #fff;
+    border: 1px solid #d9a1b6;
+}
+.btn-reset-filter:hover { color: #fff; background: #bd527d; border-color: #bd527d; }
+.history-filter-actions .btn-view-nota,
+.btn-view-nota {
+    color: #fff;
+    background: #bd527d;
+    border: 1px solid #bd527d;
+}
+.history-filter-actions .btn-view-nota:hover,
+.btn-view-nota:hover { color: #fff; background: #963d63; border-color: #963d63; }
+
+/* Tabel */
+.history-table-container {
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #e5c4d0;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(132,59,89,.05);
+}
+.history-table-heading { margin-bottom: 11px; }
+.history-table-wrapper {
+    overflow-x: auto;
+    background: #fffdfc;
+    border: 1px solid #e5c4d0;
+    border-radius: 10px;
+}
+.history-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.history-table thead th {
+    padding: 10px 12px;
+    color: #843b59;
+    background: #f4dce5;
+    border-bottom: 1px solid #e5c4d0;
+    font-size: 10px;
+    font-weight: 750;
+    text-align: left;
+    white-space: nowrap;
+}
+.history-table tbody td {
+    padding: 10px 12px;
+    color: #66535c;
+    background: #fffdfc;
+    border-bottom: 1px solid #ecd5de;
+    font-size: 11px;
+    line-height: 1.4;
+    vertical-align: middle;
+    text-align: left;
+}
+.history-table tbody tr:last-child td { border-bottom: 0; }
+.history-table tbody tr:hover td { background: #fff5f8; }
+.history-table tbody td:nth-child(2) {
+    color: #704457;
+    font-weight: 650;
+    white-space: nowrap;
+}
+.history-table tbody td strong { color: #a94f70; font-size: 11px; white-space: nowrap; }
+
+/* Tanggal, metode, total dan aksi rata tengah */
+.history-table thead th:nth-child(3),
+.history-table tbody td:nth-child(3),
+.history-table thead th:nth-child(4),
+.history-table tbody td:nth-child(4),
+.history-table thead th:nth-child(5),
+.history-table tbody td:nth-child(5),
+.history-table thead th:nth-child(6),
+.history-table tbody td:nth-child(6) { text-align: center !important; }
+
+.history-payment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 14px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.history-payment.payment-tunai { color: #98602b; background: #fff0dc; border: 1px solid #f4dfc2; }
+.history-payment.payment-qris { color: #326b9f; background: #e8f2ff; border: 1px solid #cfe1f5; }
+.btn-view-nota {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+.history-empty { padding: 24px !important; color: #a18e91 !important; text-align: center !important; }
+
+/* Dark mode */
+body.dark-mode { color: #f5eaf0 !important; background: #211d22 !important; }
+body.dark-mode .history-card,
+body.dark-mode .history-table-container,
+body.dark-mode .history-filter { border-color: #51424e !important; }
+body.dark-mode .history-card { background: linear-gradient(120deg, #40313d, #382d38) !important; }
+body.dark-mode .history-card:nth-child(2) { background: linear-gradient(120deg, #44372f, #3b302d) !important; }
+body.dark-mode .history-card-icon { color: #f0bfd0 !important; background: #51404c !important; }
+body.dark-mode .history-card-content p,
+body.dark-mode .history-table tbody td { color: #c5b2bd !important; }
+body.dark-mode .history-card-content h3,
+body.dark-mode .history-table tbody td strong,
+body.dark-mode .history-table tbody td:nth-child(2) { color: #f0bfd0 !important; }
+body.dark-mode .history-filter,
+body.dark-mode .history-table-container { background: #332b34 !important; }
+body.dark-mode .history-filter-heading h3,
+body.dark-mode .history-table-heading h3,
+body.dark-mode .history-filter-field label { color: #f2e3eb !important; }
+body.dark-mode .history-filter-field input,
+body.dark-mode .history-filter-field select,
+body.dark-mode .history-date-input input {
+    color: #f5eaf0 !important;
+    background: #29232b !important;
+    border-color: #51424e !important;
+    color-scheme: dark;
+}
+body.dark-mode .history-date-separator { color: #f1c6d6 !important; background: #51404c !important; }
+body.dark-mode .history-table-wrapper { background: #332b34 !important; border-color: #51424e !important; }
+body.dark-mode .history-table thead th { color: #f1c6d6 !important; background: #493440 !important; border-bottom-color: #5a4651 !important; }
+body.dark-mode .history-table tbody td { background: #332b34 !important; border-bottom-color: #51424e !important; }
+body.dark-mode .history-table tbody tr:hover td { background: #40313c !important; }
+body.dark-mode .history-payment.payment-tunai { color: #ffd9a8 !important; background: #59432f !important; border-color: #76583a !important; }
+body.dark-mode .history-payment.payment-qris { color: #b9d9fa !important; background: #30465d !important; border-color: #456481 !important; }
+body.dark-mode .btn-reset-filter { color: #f1c6d6 !important; background: #40343e !important; border-color: #765365 !important; }
+body.dark-mode .btn-reset-filter:hover { color: #fff !important; background: #bd527d !important; }
+body.dark-mode .history-empty { color: #c5b2bd !important; }
+
+/* Responsif */
+@media (max-width: 1250px) {
+    .history-filter-grid {
+        grid-template-columns: minmax(115px, .8fr) minmax(190px, 1.2fr) minmax(135px, .8fr) minmax(155px, 1fr) auto;
+        gap: 7px;
+    }
+    .btn-reset-filter,
+    .history-filter-actions .btn-view-nota {
+        padding: 0 9px;
+        font-size: 9px;
+    }
+}
+@media (max-width: 760px) {
+    .history-content { padding: 13px !important; }
+    .history-filter-grid { grid-template-columns: 1fr; }
+    .history-filter-actions { justify-content: stretch; }
+    .history-filter-actions > * { flex: 1; }
+    .history-table-container { padding: 11px; }
+}
+@media (max-width: 560px) {
+    .history-summary { grid-template-columns: 1fr; gap: 10px; }
+    .history-card { min-height: 78px; padding: 13px; }
+    .history-card-icon { width: 42px; height: 42px; flex-basis: 42px; }
+    .history-card-content h3 { font-size: 19px; }
+    .history-filter { padding: 13px; }
+}
+
+/* Perbaikan filter stabil, label transfer, dan modal nota riwayat */
+/* Grid tetap memiliki slot tanggal agar lebar kontrol tidak berubah saat periode diganti. */
+        .history-filter-grid {
+            display: grid !important;
+            grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.45fr) minmax(180px, 1.25fr) minmax(190px, 1.15fr) auto !important;
+            align-items: end;
+            gap: 12px !important;
+        }
+        .history-date-field.is-hidden {
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+        .history-date-field.is-hidden input {
+            visibility: hidden !important;
+        }
+        .history-date-range { display: flex; align-items: center; gap: 7px; }
+        .history-date-input { min-width: 0; flex: 1 1 0; }
+        .history-date-input input { width: 100%; min-width: 0; box-sizing: border-box; }
+        .history-filter-actions { display: flex; gap: 8px; white-space: nowrap; }
+        .history-filter-grid select,
+        .history-filter-grid input { width: 100%; min-width: 0; box-sizing: border-box; }
+        @media (max-width: 1100px) {
+            .history-filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            .history-filter-actions { grid-column: 1 / -1; }
+        }
+        @media (max-width: 600px) {
+            .history-filter-grid { grid-template-columns: 1fr !important; }
+            .history-filter-actions { grid-column: auto; }
+        }
+        .history-payment.payment-transfer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #fbe8f0;
+            color: #a34d72;
+            border: 1px solid #f0cbd9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .history-receipt-overlay {
+            position: fixed; inset: 0; z-index: 1500;
+            display: flex; align-items: center; justify-content: center;
+            padding: 18px; background: rgba(45, 29, 38, .48);
+        }
+        .history-receipt-box {
+            position: relative; width: min(100%, 480px); max-height: 88vh;
+            overflow-y: auto; background: #fff; color: #57444a;
+            border-radius: 16px; padding: 28px;
+            box-shadow: 0 18px 55px rgba(0,0,0,.2);
+        }
+        .history-receipt-close {
+            position: sticky; float: right; top: 0; margin: -12px -12px 0 0;
+            width: 32px; height: 32px; border: 0; border-radius: 50%;
+            background: #f8e9ef; color: #a34d72; font-size: 22px;
+            line-height: 1; cursor: pointer;
+        }
+        .history-receipt-brand { display:flex; align-items:center; justify-content:center; gap:10px; color:#a65e76; }
+        .history-receipt-brand img { width:38px; height:38px; object-fit:contain; }
+        .history-receipt-box h2 { margin:0; font-size:24px; }
+        .history-receipt-subtitle { text-align:center; color:#947f87; margin:8px 0 22px; }
+        .history-receipt-section { border-top:1px dashed #dfcbd2; padding:14px 0; }
+        .history-receipt-line { display:flex; justify-content:space-between; gap:14px; margin:9px 0; font-size:13px; }
+        .history-receipt-line span { color:#8d7b82; }
+        .history-receipt-line strong { text-align:right; }
+        .history-receipt-title { margin-bottom:10px; font-size:11px; font-weight:800; text-transform:uppercase; color:#9a7b88; }
+        .history-receipt-total { display:flex; justify-content:space-between; padding:14px 0; border-top:1px dashed #dfcbd2; border-bottom:1px dashed #dfcbd2; font-size:17px; font-weight:800; }
+        .history-receipt-footer { text-align:center; color:#947f87; font-size:12px; margin-top:14px; }
+        .history-receipt-actions { display:flex; gap:10px; margin-top:18px; }
+        .history-receipt-actions button { flex:1; border:0; border-radius:9px; padding:12px; cursor:pointer; font-weight:700; background:#c85f88; color:#fff; }
+        @media print {
+            body * { visibility: hidden !important; }
+            .history-receipt-box, .history-receipt-box * { visibility: visible !important; }
+            .history-receipt-overlay { position:absolute; inset:0; padding:0; background:#fff; }
+            .history-receipt-box { width:100%; max-height:none; overflow:visible; box-shadow:none; border-radius:0; }
+            .history-receipt-close, .history-receipt-actions { display:none !important; }
+        }
+
+/* Nota ringkas: seluruh isi diusahakan muat dalam satu layar tanpa scroll internal. */
+.history-receipt-overlay {
+    padding: 10px !important;
+}
+.history-receipt-box {
+    box-sizing: border-box !important;
+    width: min(92vw, 520px) !important;
+    max-height: calc(100dvh - 20px) !important;
+    overflow: hidden !important;
+    padding: 16px 22px 14px !important;
+    border-radius: 15px !important;
+}
+.history-receipt-close {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 19px !important;
+    margin: -6px -8px 0 0 !important;
+}
+.history-receipt-brand {
+    gap: 7px !important;
+}
+.history-receipt-brand img {
+    width: 30px !important;
+    height: 30px !important;
+}
+.history-receipt-box h2 {
+    font-size: 20px !important;
+}
+.history-receipt-subtitle {
+    margin: 3px 0 10px !important;
+    font-size: 13px !important;
+}
+.history-receipt-section {
+    padding: 8px 0 !important;
+}
+.history-receipt-line {
+    margin: 5px 0 !important;
+    gap: 10px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+}
+.history-receipt-title {
+    margin-bottom: 6px !important;
+    font-size: 10px !important;
+}
+.history-receipt-total {
+    padding: 9px 0 !important;
+    font-size: 15px !important;
+}
+.history-receipt-footer {
+    margin-top: 8px !important;
+    font-size: 11px !important;
+}
+.history-receipt-actions {
+    margin-top: 10px !important;
+    gap: 8px !important;
+}
+.history-receipt-actions button {
+    padding: 9px 12px !important;
+    font-size: 12px !important;
+}
+@media (max-height: 760px) {
+    .history-receipt-box {
+        padding: 11px 18px 10px !important;
+    }
+    .history-receipt-section {
+        padding: 6px 0 !important;
+    }
+    .history-receipt-line {
+        margin: 4px 0 !important;
+        font-size: 11px !important;
+    }
+    .history-receipt-total {
+        padding: 7px 0 !important;
+    }
+    .history-receipt-footer {
+        margin-top: 5px !important;
+    }
+    .history-receipt-actions {
+        margin-top: 7px !important;
+    }
+}
+
+
+/* Final layout refinement: no blank date slot unless Rentang Tanggal is selected. */
+.history-filter-grid {
+    display: grid !important;
+    grid-template-columns: minmax(160px, 1fr) minmax(190px, 1.2fr) minmax(190px, 1.15fr) auto !important;
+    gap: 12px !important;
+    align-items: end !important;
+}
+.history-filter-grid.has-date {
+    grid-template-columns: minmax(145px, .85fr) minmax(260px, 1.45fr) minmax(180px, 1.1fr) minmax(180px, 1.1fr) auto !important;
+}
+.history-date-field.is-hidden {
+    display: none !important;
+}
+.history-date-field:not(.is-hidden) {
+    display: block !important;
+}
+.history-filter-actions {
+    display: flex !important;
+    align-items: end !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+}
+.history-payment.payment-transfer {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px 11px !important;
+    border-radius: 999px !important;
+    color: #a34d72 !important;
+    background: #fbe8f0 !important;
+    border: 1px solid #f0cbd9 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+/* Nota dibuat lebih ramping dan memanjang ke bawah seperti struk kasir. */
+.history-receipt-overlay {
+    padding: 12px !important;
+    align-items: center !important;
+}
+.history-receipt-box {
+    width: min(390px, 94vw) !important;
+    max-width: 390px !important;
+    max-height: calc(100vh - 24px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 18px 20px 16px !important;
+    border-radius: 12px !important;
+}
+.history-receipt-brand {
+    justify-content: center !important;
+}
+.history-receipt-box h2 {
+    font-size: 20px !important;
+}
+.history-receipt-subtitle {
+    margin: 5px 0 12px !important;
+    font-size: 12px !important;
+}
+.history-receipt-section {
+    padding: 9px 0 !important;
+}
+.history-receipt-line {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin: 6px 0 !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+}
+.history-receipt-line span {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+.history-receipt-line strong {
+    flex: 0 0 auto !important;
+    max-width: 55% !important;
+    text-align: right !important;
+    overflow-wrap: anywhere !important;
+}
+.history-receipt-total {
+    padding: 10px 0 !important;
+    font-size: 16px !important;
+}
+.history-receipt-footer {
+    margin-top: 10px !important;
+}
+.history-receipt-actions {
+    margin-top: 12px !important;
+}
+@media (max-width: 1100px) {
+    .history-filter-grid,
+    .history-filter-grid.has-date {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .history-filter-actions { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 600px) {
+    .history-filter-grid,
+    .history-filter-grid.has-date {
+        grid-template-columns: 1fr !important;
+    }
+    .history-filter-actions { grid-column: auto !important; }
+    .history-receipt-box { width: min(390px, 94vw) !important; }
+}
+
+/* Perbaikan akhir: mode Rentang Tanggal harus muat sampai tombol Reset. */
+@media (min-width: 1201px) {
+    .history-filter-grid.has-date {
+        grid-template-columns:
+            minmax(135px, .82fr)
+            minmax(0, 1.55fr)
+            minmax(160px, 1.05fr)
+            minmax(170px, 1.05fr)
+            max-content !important;
+        column-gap: 10px !important;
+    }
+    .history-filter-grid.has-date .history-date-range {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+        gap: 6px !important;
+        min-width: 0 !important;
+    }
+    .history-filter-grid.has-date .history-date-input,
+    .history-filter-grid.has-date .history-date-input input {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .history-filter-grid.has-date .history-date-separator {
+        white-space: nowrap !important;
+        padding: 0 5px !important;
+    }
+    .history-filter-grid.has-date .history-filter-actions {
+        gap: 6px !important;
+        min-width: max-content !important;
+    }
+    .history-filter-grid.has-date .history-filter-actions button,
+    .history-filter-grid.has-date .history-filter-actions a {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        white-space: nowrap !important;
+    }
+}
+@media (max-width: 1200px) {
+    .history-filter-grid.has-date {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .history-filter-grid.has-date .history-filter-actions {
+        grid-column: 1 / -1 !important;
+        justify-content: flex-end !important;
+    }
+}
+/* Perbaikan tampilan filter riwayat transaksi Donutify */
+#historyDateField[hidden],
+#historyDateField.is-hidden { display: none !important; }
+
+.history-filter-grid {
+    display: grid !important;
+    grid-template-columns: minmax(165px, 1fr) minmax(205px, 1.2fr) minmax(205px, 1.15fr) auto !important;
+    align-items: end !important;
+    gap: 12px !important;
+}
+.history-filter-grid:has(#historyDateField:not(.is-hidden)) {
+    grid-template-columns: minmax(150px, .95fr) minmax(260px, 1.45fr) minmax(190px, 1.1fr) minmax(190px, 1.1fr) auto !important;
+}
+.history-filter-grid select,
+.history-filter-grid input { width: 100%; min-width: 0; box-sizing: border-box; }
+.history-date-range { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; }
+.history-date-input { min-width: 0; flex: 1 1 0; }
+.history-date-input input { width: 100%; min-width: 0; }
+.history-date-separator {
+    flex: 0 0 auto; margin: 0; padding: 0 2px;
+    font-size: 11px !important; line-height: 1 !important;
+    font-weight: 600; white-space: nowrap;
+}
+.history-filter-actions {
+    display: flex !important; align-items: center !important;
+    justify-content: flex-end !important; gap: 8px !important;
+    white-space: nowrap; align-self: end;
+}
+.history-filter-actions .btn-view-nota,
+.history-filter-actions .btn-reset-filter {
+    min-height: 44px; display: inline-flex; align-items: center;
+    justify-content: center; box-sizing: border-box;
+}
+
+/* Badge Transfer dibuat sama kecilnya dengan badge QRIS/Tunai. */
+.history-payment.payment-transfer {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    min-width: 0 !important; min-height: 28px !important;
+    padding: 4px 10px !important; border-radius: 999px !important;
+    font-size: 11px !important; line-height: 1.1 !important;
+    font-weight: 700 !important; white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Nota ringkas agar lebih banyak muat dalam satu layar. */
+.history-receipt-box {
+    width: min(100%, 440px) !important;
+    max-height: 92vh !important;
+    padding: 18px 22px !important;
+}
+.history-receipt-brand img { width: 32px !important; height: 32px !important; }
+.history-receipt-box h2 { font-size: 20px !important; }
+.history-receipt-subtitle { margin: 5px 0 14px !important; font-size: 13px !important; }
+.history-receipt-section { padding: 9px 0 !important; }
+.history-receipt-line { margin: 5px 0 !important; font-size: 12px !important; gap: 10px !important; }
+.history-receipt-title { margin-bottom: 7px !important; font-size: 10px !important; }
+.history-receipt-total { padding: 10px 0 !important; font-size: 15px !important; }
+.history-receipt-footer { margin-top: 9px !important; font-size: 11px !important; }
+.history-receipt-actions { margin-top: 12px !important; }
+.history-receipt-actions button { padding: 9px !important; }
+
+@media (max-width: 1150px) {
+    .history-filter-grid,
+    .history-filter-grid:has(#historyDateField:not(.is-hidden)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .history-filter-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+    .history-filter-grid,
+    .history-filter-grid:has(#historyDateField:not(.is-hidden)) {
+        grid-template-columns: 1fr !important;
+    }
+    .history-filter-actions { grid-column: auto; justify-content: flex-start !important; }
+    .history-receipt-box { padding: 16px !important; }
+}
+
+
+/* Final: badge Transfer setara QRIS/Tunai, separator tanggal polos, dan tombol sejajar. */
+.history-payment.payment-transfer {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 28px !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    background: #fbe8f0 !important;
+    color: #a34d72 !important;
+    border: 1px solid #f0cbd9 !important;
+    font-size: 11px !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+.history-date-separator {
+    display: inline !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 3px !important;
+    color: #79515f !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+@media (min-width: 1201px) {
+    .history-filter-grid:has(#historyDateField:not(.is-hidden)) {
+        grid-template-columns: minmax(145px, .9fr) minmax(240px, 1.45fr) minmax(180px, 1.1fr) minmax(180px, 1.1fr) max-content !important;
+        column-gap: 10px !important;
+    }
+    .history-filter-grid:has(#historyDateField:not(.is-hidden)) .history-date-range {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+        gap: 6px !important;
+    }
+    .history-filter-grid:has(#historyDateField:not(.is-hidden)) .history-filter-actions {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: end !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        min-width: max-content !important;
+    }
+}
+
+/* === PENYAMAAN UKURAN FINAL === */
+/* Badge TRANSFER harus identik ukurannya dengan badge QRIS/TUNAI. */
+.history-payment.payment-transfer {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 5px 9px !important;
+    border: 1px solid #f0cbd9 !important;
+    border-radius: 14px !important;
+    background: #fbe8f0 !important;
+    color: #a34d72 !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+}
+
+/* Tombol Terapkan Filter dan Reset dibuat seragam dan setinggi input. */
+.history-filter-actions .btn-view-nota,
+.history-filter-actions .btn-reset-filter {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 13px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+}
+.history-filter-actions { align-items: end !important; gap: 7px !important; }
+
+/* Cetak nota: sedikit lebih besar dan tetap berada di tengah kertas. */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    html, body {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    .history-receipt-overlay {
+        position: static !important;
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        background: #fff !important;
+    }
+
+    .history-receipt-box {
+        display: block !important;
+        width: 90mm !important;
+        max-width: 90mm !important;
+        max-height: none !important;
+        margin: 0 auto !important;
+        padding: 8mm 7mm !important;
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        font-size: 13px !important;
+        box-sizing: border-box !important;
+    }
+
+    .history-receipt-box h2 { font-size: 22px !important; }
+    .history-receipt-subtitle { font-size: 13px !important; margin: 7px 0 16px !important; }
+    .history-receipt-line { font-size: 13px !important; line-height: 1.45 !important; margin: 7px 0 !important; }
+    .history-receipt-title { font-size: 11px !important; }
+    .history-receipt-total { font-size: 17px !important; }
+    .history-receipt-footer { font-size: 12px !important; }
+
+    .history-receipt-close,
+    .history-receipt-actions { display: none !important; }
+}
+
+
+/* ==========================================
+   CETAK NOTA LEBIH BESAR PADA KERTAS A4
+   ========================================== */
+@media print {
+    .history-receipt-box {
+        width: 145mm !important;
+        max-width: 145mm !important;
+        padding: 10mm 12mm !important;
+        font-size: 15px !important;
+    }
+
+    .history-receipt-brand img {
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    .history-receipt-box h2 {
+        font-size: 26px !important;
+    }
+
+    .history-receipt-subtitle {
+        font-size: 15px !important;
+        margin: 9px 0 20px !important;
+    }
+
+    .history-receipt-line {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        margin: 9px 0 !important;
+        gap: 14px !important;
+    }
+
+    .history-receipt-title {
+        font-size: 12px !important;
+    }
+
+    .history-receipt-total {
+        font-size: 19px !important;
+        padding: 12px 0 !important;
+    }
+
+    .history-receipt-footer {
+        font-size: 14px !important;
+        margin-top: 14px !important;
+    }
+}
